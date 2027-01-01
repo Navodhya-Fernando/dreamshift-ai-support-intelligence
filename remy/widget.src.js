@@ -74,7 +74,7 @@
     prices: (c) => [...c.packages.map(packageCard), el("button", { type: "button", className: "gold", onclick: () => send("Help me choose a package") }, "Help me choose")],
     package: (c) => [packageCard(c.package)],
     resources: (c) => c.items.map((i) => link([el("strong", {}, i.title), el("span", {}, i.text)], i.url, "card res", "resource_opened")),
-    form: (c) => [el("section", { className: "card light" }, el("h3", {}, "Book your free call"),
+    form: (c) => [el("section", { className: "card light" }, el("h3", {}, "Book your free call"), el("p", { className: "sub" }, "The first step takes about 1 minute."),
       el("ol", {}, el("li", {}, "Answer a few quick questions"), el("li", {}, "Watch two short videos"), el("li", {}, "Pick a time if we're a good fit")),
       link("Start the form", c.url, "gold", "form_opened"))],
     person: (c) => [link("Talk to our team on WhatsApp", c.url, "outline", "person_opened")],
@@ -103,7 +103,7 @@ h2,h3,.name{font-family:Poppins,Inter,system-ui,sans-serif;font-weight:600}
 .starters button,.outline{min-height:52px;padding:10px 16px;border:1px solid #c9b3be;border-radius:12px;background:#fff;text-align:left;font-weight:500;color:#24101a}.starters button:hover,.outline:hover,.res:hover{background:#f4eaef;border-color:#411c30}.outline{display:flex;align-items:center;justify-content:center}
 .card{background:#fff;border:1px solid #e3d5dc;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:20px}.card h3{font-size:16px;line-height:24px}
 .card.light{border-color:#411c30}.row{display:flex;justify-content:space-between;gap:12px}.row b{font:600 17px/24px Poppins,Inter,sans-serif;white-space:nowrap}.card ol{padding-left:20px;line-height:25px}
-.res{gap:4px}.res strong{font:600 16px/24px Poppins,Inter,sans-serif;color:#411c30}.small{margin-top:8px;font-size:13px;color:#6b5560}
+.res{gap:4px}.res strong{font:600 16px/24px Poppins,Inter,sans-serif;color:#411c30}.sub{margin-top:-8px;color:#6b5560}.small{margin-top:8px;font-size:13px;color:#6b5560}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#f1eaee;border-radius:12px;padding:4px}.seg button{min-height:44px;border:0;border-radius:9px;background:none;font-size:13px;font-weight:500}.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(36,16,26,.2)}
 .gold{min-height:50px;border:0;border-radius:12px;background:#f6b900;color:#24101a;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;text-align:center}.gold:hover{background:#ffc91f}
 .dots{display:flex;gap:5px;padding:8px 0}.dots i{width:8px;height:8px;border-radius:50%;background:#8b6c7b;animation:b 1s infinite alternate}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}@keyframes b{to{opacity:.25}}
