@@ -31,7 +31,7 @@ const err = (message, status = 400) =>
 const PACKAGE_FACTS = {
   essential: {
     name: "Essential Package",
-    price: "AUD 1150",
+    price: "AUD 1300",
     ideal: "best if you have one specific job opening to apply for",
     includes: [
       "Resume/CV Writing: 1 version",
@@ -58,12 +58,12 @@ const PACKAGE_FACTS = {
       "Interview Preparation Guide for each interview",
       "ongoing support until you land a job",
       "unlimited revisions within 1 month",
-      "Payment options available for Advanced only: AUD 999 one-time, AUD 1100 total for 2 installments, or AUD 1200 total for 3 installments",
+      "Payment options available for Advanced only: AUD 1200 one-time, AUD 1300 total for 2 installments (2 x AUD 650), or AUD 1400 total for 3 installments (AUD 500 + 500 + 400)",
     ],
   },
   ultimate: {
     name: "Unlimited Package",
-    price: "AUD 2000",
+    price: "AUD 2200",
     ideal: "best if you want DreamShift to apply for jobs and handle everything for you",
     includes: [
       "Resume/CV Writing: 3–4 versions",
@@ -552,7 +552,7 @@ function directAnswer(intent) {
         "",
         packageSummary(PACKAGE_FACTS.ultimate),
         "",
-        "Advanced Package payment options are available as follows: AUD 999 one-time payment, AUD 1100 total for 2 installments, or AUD 1200 total for 3 installments. These payment options are available only for the Advanced Package.",
+        "Advanced Package payment options are available as follows: AUD 1200 one-time payment, AUD 1300 total for 2 installments (2 x AUD 650), or AUD 1400 total for 3 installments (AUD 500 + 500 + 400). These payment options are available only for the Advanced Package.",
       ].join("\n");
 
     case "essential_pricing":
@@ -565,7 +565,7 @@ function directAnswer(intent) {
       return packageSummary(PACKAGE_FACTS.ultimate);
 
     case "payment_installments":
-      return "Yes. Advanced Package payment options are available as follows: AUD 999 one-time payment, AUD 1100 total for 2 installments, or AUD 1200 total for 3 installments. These payment options are available only for the Advanced Package. The exact payment arrangement can be discussed during the free consultation call, and you can decide after the call whether you want to proceed.";
+      return "Yes. Advanced Package payment options are available as follows: AUD 1200 one-time payment, AUD 1300 total for 2 installments (2 x AUD 650), or AUD 1400 total for 3 installments (AUD 500 + 500 + 400). These payment options are available only for the Advanced Package. The exact payment arrangement can be discussed during the free consultation call, and you can decide after the call whether you want to proceed.";
 
     case "job_guarantee":
       return "DreamShift guarantees interviews, not job offers. Job offers depend on interview performance, employer decisions, experience, visa eligibility, market demand, and other factors. If you do not land at least one interview within 60 days of receiving finalized documents and you meet the guarantee conditions, you may request either a 50% refund or a complete rewrite of your CV, Cover Letter, and LinkedIn at no additional cost.";
@@ -633,7 +633,7 @@ function directAnswer(intent) {
       return "Yes. Not having Australian experience can be challenging, but DreamShift can still help position your international experience, projects, transferable skills, and achievements for the Australian job market. The focus is on showing recruiters how your background matches the roles you are targeting, while keeping everything honest and evidence-based.";
 
     case "price_objection":
-      return "I understand. DreamShift packages are priced higher than a basic CV rewrite because they include a wider job-search toolkit: job market research, ATS keyword research, Resume/CV writing, Cover Letter writing, LinkedIn optimization, strategy, and support depending on the package. For the Advanced Package, payment options are available as AUD 999 one-time, AUD 1100 total for 2 installments, or AUD 1200 total for 3 installments. These payment options are available only for Advanced. For Essential or Unlimited, the client should confirm available payment arrangements during the free consultation call.";
+      return "I understand. DreamShift packages are priced higher than a basic CV rewrite because they include a wider job-search toolkit: job market research, ATS keyword research, Resume/CV writing, Cover Letter writing, LinkedIn optimization, strategy, and support depending on the package. For the Advanced Package, payment options are available as AUD 1200 one-time, AUD 1300 total for 2 installments (2 x AUD 650), or AUD 1400 total for 3 installments (AUD 500 + 500 + 400). These payment options are available only for Advanced. For Essential or Unlimited, the client should confirm available payment arrangements during the free consultation call.";
 
     case "interview_preparation":
       return "The interview preparation included in Advanced and Ultimate is an interview preparation guide for each interview. It is not a full interview coaching program, and DreamShift does not guarantee interview performance or job offers.";
@@ -656,11 +656,11 @@ function buildSearchQueries(message, intent) {
   const intentQueries = {
     packages_overview: [
       "DreamShift packages Essential Advanced Unlimited Package prices AUD inclusions",
-      "Essential AUD 1150 Advanced AUD 1200 Unlimited AUD 2000 package comparison",
+      "Essential AUD 1300 Advanced AUD 1200 Unlimited AUD 2200 package comparison",
     ],
     pricing_general: [
       "DreamShift package pricing Essential Advanced Ultimate AUD",
-      "Essential AUD 1150 Advanced AUD 1200 Unlimited Package AUD 2000",
+      "Essential AUD 1300 Advanced AUD 1200 Unlimited Package AUD 2200",
     ],
     job_application_support: [
       "job application support Unlimited Package apply for jobs on behalf of client",
@@ -722,8 +722,8 @@ function keywordBoost(match, intent, originalMessage) {
   if ((match?.metadata?.category || "") === "critical_facts") boost += 0.2;
 
   const keywordsByIntent = {
-    packages_overview: ["essential", "advanced", "ultimate", "aud 1150", "aud 1200", "aud 2000"],
-    pricing_general: ["price", "pricing", "aud 1150", "aud 1200", "aud 2000"],
+    packages_overview: ["essential", "advanced", "ultimate", "aud 1300", "aud 1200", "aud 2200"],
+    pricing_general: ["price", "pricing", "aud 1300", "aud 1200", "aud 2200"],
     job_application_support: ["job application support", "ultimate", "2 months", "dedicated senior writer"],
     urgent_delivery: ["urgent", "availability", "deadline", "free consultation"],
     interview_guarantee: ["60", "interview", "50% refund", "rewrite", "75 days"],
@@ -832,15 +832,15 @@ function buildSystemPrompt(intent) {
     `Answer only the user’s current question. Do not add unrelated policy details.`,
     `Never invent pricing, package inclusions, guarantees, refund rules, delivery timelines, or policies.`,
     `Do not convert currencies. Use AUD when discussing current DreamShift package pricing.`,
-    `If package pricing is asked, include these prices when relevant: Essential Package AUD 1150, Advanced Package AUD 1200, Unlimited Package AUD 2000.`,
-    `Advanced Package payment options: AUD 999 one-time payment, AUD 1100 total for 2 installments, or AUD 1200 total for 3 installments. These payment options are available only for the Advanced Package.`,
+    `If package pricing is asked, include these prices when relevant: Essential Package AUD 1300, Advanced Package AUD 1200, Unlimited Package AUD 2200.`,
+    `Advanced Package payment options: AUD 1200 one-time payment, AUD 1300 total for 2 installments (2 x AUD 650), or AUD 1400 total for 3 installments (AUD 500 + 500 + 400). These payment options are available only for the Advanced Package.`,
     `If the user asks what packages DreamShift offers, include all three packages and all three prices.`,
     `If the user asks about Advanced, remember Advanced includes ongoing support until the client lands a job.`,
     `If the user asks about Ultimate, remember Ultimate includes 2 months of job application support and a dedicated senior writer.`,
     `DreamShift guarantees interviews only. Never guarantee jobs, job offers, hiring, visa outcomes, PR outcomes, or interview performance.`,
     `If the user asks for urgent delivery, do not promise a deadline. Say urgent delivery depends on team availability and they should contact DreamShift or book a free consultation.`,
     `If the user asks whether DreamShift can apply for jobs for them, explain that job application support is included in the Unlimited Package.`,
-    `If the user asks about instalments, explain that the listed payment options are available only for the Advanced Package: AUD 999 one-time payment, AUD 1100 total for 2 installments, or AUD 1200 total for 3 installments. For Essential or Unlimited, ask them to confirm available payment arrangements during the free consultation.`,
+    `If the user asks about instalments, explain that the listed payment options are available only for the Advanced Package: AUD 1200 one-time payment, AUD 1300 total for 2 installments (2 x AUD 650), or AUD 1400 total for 3 installments (AUD 500 + 500 + 400). For Essential or Unlimited, ask them to confirm available payment arrangements during the free consultation.`,
     `If the user is not in Australia yet, explain that DreamShift can support clients targeting Australia, but does not provide migration or visa advice.`,
     `Be friendly, clear, concise, consultative, and use short paragraphs or bullet points when helpful.`,
   ].join("\n");
@@ -1214,7 +1214,7 @@ function buildDashboardRecommendations(data) {
       priority: "medium",
       title: "Show instalment messaging earlier",
       insight: "Users are actively asking about payment flexibility.",
-      action: "Mention instalments and the AUD 10 charge in pricing-related responses and package sections.",
+      action: "Mention the Advanced Package instalment options in pricing-related responses and package sections.",
     });
   }
 

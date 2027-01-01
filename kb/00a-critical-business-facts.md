@@ -5,7 +5,7 @@
 DreamShift has three main packages.
 
 Essential Package:
-- Price: AUD 1150
+- Price: AUD 1300
 - Ideal for someone with one specific job opening
 - Includes Resume/CV Writing: 1 version
 - Includes Cover Letter Writing: 1 version
@@ -18,9 +18,9 @@ Essential Package:
 Advanced Package:
 - Price: AUD 1200
 - Advanced payment options:
-  - One-time payment: AUD 999
-  - 2 installments: AUD 1200 total
-  - 3 installments: AUD 1200 total
+  - One-time payment: AUD 1200
+  - 2 installments: AUD 1300 total (2 x AUD 650)
+  - 3 installments: AUD 1400 total (AUD 500 + 500 + 400)
 - These payment options are available only for the Advanced Package.
 - Ideal for someone who wants experts to handle every document and guide them
 - Includes Resume/CV Writing: 3–4 versions
@@ -36,7 +36,7 @@ Advanced Package:
 - Does not include the same 2-month job application support as Unlimited
 
 Unlimited Package:
-- Price: AUD 2000
+- Price: AUD 2200
 - Ideal for someone who wants DreamShift to apply for jobs and handle everything
 - Includes Resume/CV Writing: 3–4 versions
 - Includes Cover Letter Writing: 3–4 versions
@@ -63,9 +63,9 @@ Individual service prices:
 ## Advanced Payment Plans
 
 Advanced Package payment options:
-- One-time payment: AUD 999
-- 2 installments: AUD 1200 total
-- 3 installments: AUD 1200 total
+- One-time payment: AUD 1200
+- 2 installments: AUD 1300 total (2 x AUD 650)
+- 3 installments: AUD 1400 total (AUD 500 + 500 + 400)
 
 These payment plans are available only for the Advanced Package. The chatbot should not promise these installment/payment plans for Essential or Unlimited unless the DreamShift team confirms separately.
 

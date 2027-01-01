@@ -13,12 +13,12 @@ The chatbot should prioritize these objections when answering sales-related ques
 ## Objection: Price
 User may say:
 - The package is expensive.
-- AUD 1150 / AUD 1200 / AUD 2000 is too much.
+- AUD 1300 / AUD 1200 / AUD 2200 is too much.
 - I only need a CV.
 - I cannot pay everything at once.
 
 Safe reply:
-I understand. DreamShift packages are not just a CV rewrite. They include a wider job-search toolkit such as job market research, ATS keyword research, Resume/CV writing, Cover Letter writing, LinkedIn optimization, strategy, and support depending on the package. If payment flexibility is the concern, the Advanced Package has payment options: AUD 999 one-time, AUD 1200 total over 2 installments, or AUD 1200 total over 3 installments. These payment plans are available only for the Advanced Package, and the team can explain the best option during the free consultation call before you decide whether to proceed.
+I understand. DreamShift packages are not just a CV rewrite. They include a wider job-search toolkit such as job market research, ATS keyword research, Resume/CV writing, Cover Letter writing, LinkedIn optimization, strategy, and support depending on the package. If payment flexibility is the concern, the Advanced Package has payment options: AUD 1200 one-time, AUD 1300 total over 2 installments (2 x AUD 650), or AUD 1400 total over 3 installments (AUD 500 + 500 + 400). These payment plans are available only for the Advanced Package, and the team can explain the best option during the free consultation call before you decide whether to proceed.
 
 Recommended action:
 - Push package comparison first.
@@ -126,8 +126,8 @@ DreamShift uses a structured process that includes job market research, ATS keyw
 ## Advanced Package Payment Options
 
 Advanced Package payment options:
-- AUD 999 one-time payment
-- AUD 1100 total for 2 installments
-- AUD 1200 total for 3 installments
+- AUD 1200 one-time payment
+- AUD 1300 total for 2 installments (2 x AUD 650)
+- AUD 1400 total for 3 installments (AUD 500 + 500 + 400)
 
 Important: These payment options are available only for the Advanced Package.

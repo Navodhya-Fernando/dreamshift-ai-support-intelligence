@@ -5,14 +5,14 @@ All package prices are in AUD.
 
 ## Payment Note
 The published payment plans are available only for the Advanced Package:
-- One-time payment: AUD 999
-- 2 installments: AUD 1200 total
-- 3 installments: AUD 1200 total
+- One-time payment: AUD 1200
+- 2 installments: AUD 1300 total (2 x AUD 650)
+- 3 installments: AUD 1400 total (AUD 500 + 500 + 400)
 
 Do not promise these payment plans for Essential or Unlimited unless the DreamShift team confirms separately. The exact payment arrangement can be discussed during the free consultation call, and the client can decide after the call whether they want to proceed.
 
 ## Essential Package
-Price: AUD 1150
+Price: AUD 1300
 
 Ideal for: Someone who has one specific job opening to apply for.
 
@@ -34,15 +34,14 @@ Recommend Essential when the user:
 - Wants a more focused service.
 - Does not need multiple document versions.
 - Does not need job application support.
-- Is more budget-conscious but still wants a full professional package.
 
 ## Advanced Package
 Price: AUD 1200
 
 Advanced payment options:
-- One-time payment: AUD 999
-- 2 installments: AUD 1200 total
-- 3 installments: AUD 1200 total
+- One-time payment: AUD 1200
+- 2 installments: AUD 1300 total (2 x AUD 650)
+- 3 installments: AUD 1400 total (AUD 500 + 500 + 400)
 
 Payment note: These payment options are available only for the Advanced Package.
 
@@ -73,7 +72,7 @@ Recommend Advanced when the user:
 - Wants stronger support than Essential.
 
 ## Unlimited Package
-Price: AUD 2000
+Price: AUD 2200
 
 Ideal for: Someone who wants DreamShift to apply for jobs and handle everything.
 
@@ -129,8 +128,8 @@ Then ask whether they want to compare individual services or packages.
 ## Advanced Package Payment Options
 
 Advanced Package payment options:
-- AUD 999 one-time payment
-- AUD 1100 total for 2 installments
-- AUD 1200 total for 3 installments
+- AUD 1200 one-time payment
+- AUD 1300 total for 2 installments (2 x AUD 650)
+- AUD 1400 total for 3 installments (AUD 500 + 500 + 400)
 
 Important: These payment options are available only for the Advanced Package.

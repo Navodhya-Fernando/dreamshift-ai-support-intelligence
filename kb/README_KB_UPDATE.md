@@ -33,7 +33,7 @@ Recommended metadata:
 - Push packages first.
 - Mention individual services only when relevant.
 - All prices are in AUD.
-- Advanced Package payment options are: AUD 999 one-time, AUD 1200 total over 2 installments, or AUD 1200 total over 3 installments. These payment plans are available only for Advanced.
+- Advanced Package payment options are: AUD 1200 one-time, AUD 1300 total over 2 installments (2 x AUD 650), or AUD 1400 total over 3 installments (AUD 500 + 500 + 400). These payment plans are available only for Advanced.
 - Urgent delivery must be referred to the team because it depends on availability.
 - DreamShift guarantees interviews, not jobs.
 - Interview preparation is a guide, not a guarantee of interview performance.
@@ -59,8 +59,8 @@ Important clarification:
 ## Advanced Package Payment Options
 
 Advanced Package payment options:
-- AUD 999 one-time payment
-- AUD 1100 total for 2 installments
-- AUD 1200 total for 3 installments
+- AUD 1200 one-time payment
+- AUD 1300 total for 2 installments (2 x AUD 650)
+- AUD 1400 total for 3 installments (AUD 500 + 500 + 400)
 
 Important: These payment options are available only for the Advanced Package.

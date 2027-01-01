@@ -20,7 +20,7 @@
   "business_rules": {
     "push_packages_first": true,
     "individual_services_available": true,
-    "installment_extra_charge_aud": 10,
+    "installment_extra_charge_aud": { "2_installments": 100, "3_installments": 200 },
     "urgent_delivery": "refer_to_team_availability",
     "guarantee": "interviews_not_jobs",
     "essential_revisions": "unlimited_within_1_week",

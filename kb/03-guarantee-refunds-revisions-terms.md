@@ -59,20 +59,20 @@ Urgent delivery may be possible depending on team availability. Please contact D
 
 ## Advanced Payment Plans
 The published payment plans are available only for the Advanced Package:
-- One-time payment: AUD 999
-- 2 installments: AUD 1200 total
-- 3 installments: AUD 1200 total
+- One-time payment: AUD 1200
+- 2 installments: AUD 1300 total (2 x AUD 650)
+- 3 installments: AUD 1400 total (AUD 500 + 500 + 400)
 
 Safe response:
-The Advanced Package has three payment options: AUD 999 one-time, AUD 1200 total over 2 installments, or AUD 1200 total over 3 installments. These payment plans are available only for the Advanced Package. If you want to check payment options for Essential or Unlimited, please discuss it during the free consultation call.
+The Advanced Package has three payment options: AUD 1200 one-time, AUD 1300 total over 2 installments (2 x AUD 650), or AUD 1400 total over 3 installments (AUD 500 + 500 + 400). These payment plans are available only for the Advanced Package. If you want to check payment options for Essential or Unlimited, please discuss it during the free consultation call.
 
 ---
 
 ## Advanced Package Payment Options
 
 Advanced Package payment options:
-- AUD 999 one-time payment
-- AUD 1100 total for 2 installments
-- AUD 1200 total for 3 installments
+- AUD 1200 one-time payment
+- AUD 1300 total for 2 installments (2 x AUD 650)
+- AUD 1400 total for 3 installments (AUD 500 + 500 + 400)
 
 Important: These payment options are available only for the Advanced Package.
