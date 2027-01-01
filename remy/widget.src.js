@@ -78,10 +78,10 @@
     return el("section", { className: plan ? "card light" : "card" }, r, plan?.node);
   };
   const CARDS = {
-    prices: (c) => [...c.packages.map(packageCard), el("button", { type: "button", className: "gold", onclick: () => send("Help me choose a package") }, "Help me choose")],
+    prices: (c) => [...c.packages.map(packageCard), el("button", { type: "button", className: "outline", onclick: () => send("Help me choose a package") }, "Help me choose")],
     package: (c) => [packageCard(c.package)],
     resources: (c) => c.items.map((i) => link([el("strong", {}, i.title, el("span", { className: "go", "aria-hidden": "true" }, "↗")), el("span", {}, i.text)], i.url, "card res", "resource_opened")),
-    form: (c) => [el("section", { className: "card light" }, el("h3", {}, "Book your free call"), el("p", { className: "sub" }, "Answer a few questions, watch two short videos, then pick a time if we're a good fit. The first step takes about 1 minute."),
+    form: (c) => [el("section", { className: "card book" }, el("h3", {}, "Book your free call"), el("p", { className: "sub" }, "Answer a few questions, watch two short videos, then pick a time if we're a good fit. The first step takes about 1 minute."),
       link("Start the form", c.url, "gold", "form_opened"))],
     person: (c) => [link("Talk to our team on WhatsApp", c.url, "outline", "person_opened")],
   };
@@ -142,34 +142,35 @@ h2,h3,.name{font-family:Poppins,Inter,system-ui,sans-serif;font-weight:600}
 .say .open{display:block;border:0;background:none;text-align:left;border-radius:18px}.say .x{display:none;position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:#6b5560;place-items:center}
 .say.typing .open{padding:6px 16px}.say.full{width:232px}.say.full .open{width:100%;padding:13px 16px}.say.full .x{display:grid}.say.full b{display:block;padding-right:28px;font-weight:600;color:#411c30}
 .say.mini .open{padding:0 15px;min-height:38px;font-size:14px;font-weight:600;color:#411c30;white-space:nowrap}.say.mini .open:hover{background:#f4eaef}
-.panel{width:400px;height:min(720px,calc(100dvh - 32px));background:#faf6f8;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 24px 64px rgba(0,0,0,.55)}
+.panel{width:400px;height:min(720px,calc(100dvh - 32px));background:#f6eff3;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 24px 64px rgba(0,0,0,.55)}
 [hidden]{display:none!important}
 .hero{color:#fff;background:#411c30;position:relative;min-height:196px;padding:24px 170px 20px 24px;flex:none}.hero .remy{position:absolute;right:16px;bottom:-4px;width:146px;height:175px}
 .hero h2{font-size:28px;line-height:34px}.hero em{font-style:normal;color:#f6b900}.hero p{margin-top:8px;color:#eadfe5}
 .bar{color:#fff;background:#411c30;display:flex;align-items:center;gap:10px;padding:8px 4px 8px 14px;flex:none}.bar .remy{width:46px;height:38px;overflow:hidden}.bar .name{line-height:20px;font-size:16px}.bar .ai{white-space:nowrap;font-size:12px;line-height:16px;color:#eadfe5}
-.again{white-space:nowrap;margin-left:auto;min-height:44px;padding:0 8px;border:0;background:none;font-size:13px;font-weight:500;text-decoration:underline}.again+.close{margin-left:0}.close{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;flex:none;margin-left:auto}.hero .close{position:absolute;right:6px;top:6px;z-index:1}
+.again{white-space:nowrap;margin-left:auto;min-height:44px;padding:0 6px;border:0;background:none;font-size:13px;font-weight:500}.again span{display:block;padding:5px 12px;border-radius:15px;background:rgba(255,255,255,.14)}.again:hover span{background:rgba(255,255,255,.24)}.again+.close{margin-left:0}.close{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;flex:none;margin-left:auto}.hero .close{position:absolute;right:6px;top:6px;z-index:1}
 .log:focus-visible{outline-offset:-3px}.log{scrollbar-width:thin;scrollbar-color:#c9b3be transparent;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 16px;display:flex;flex-direction:column;gap:12px}
-.me{align-self:flex-end;max-width:85%;background:#411c30;color:#fff;border-radius:16px 16px 4px 16px;padding:9px 14px;overflow-wrap:anywhere;white-space:pre-wrap}
-.bot{display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere}.bot ul{padding-left:20px}.bot li+li{margin-top:4px}.cards{display:flex;flex-direction:column;gap:10px}
-.next{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.next button{min-height:44px;padding:0 14px;border:1px solid #411c30;border-radius:22px;background:#fff;color:#411c30;font-size:14px;font-weight:500}.next button:hover{background:#f4eaef}
-.starters{display:flex;flex-direction:column;gap:10px}.starters h3{font-size:17px;font-weight:500;margin-bottom:4px}
-.starters button,.outline{min-height:52px;padding:10px 16px;border:1px solid #c9b3be;border-radius:12px;background:#fff;text-align:left;font-weight:500;color:#24101a}.starters button:hover,.outline:hover,.res:hover{background:#f4eaef;border-color:#411c30}.outline{display:flex;align-items:center;justify-content:center}
-.card{background:#fff;border:1px solid #e3d5dc;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:20px}.card h3{font-size:16px;line-height:24px}
-.card.light{border-color:#411c30}.row{display:flex;justify-content:space-between;gap:12px}.row b{font:600 17px/24px Poppins,Inter,sans-serif;white-space:nowrap}.go{float:right;font-family:Inter,sans-serif}
+.me{align-self:flex-end;max-width:85%;background:#411c30;color:#fff;border-radius:20px 20px 6px 20px;padding:10px 16px;animation:msg .28s ease-out;overflow-wrap:anywhere;white-space:pre-wrap}
+.says{align-self:flex-start;max-width:92%;display:flex;flex-direction:column;gap:8px;background:#fff;border-radius:6px 20px 20px 20px;padding:12px 16px;box-shadow:0 1px 3px rgba(65,28,48,.12);animation:msg .28s ease-out}@keyframes msg{from{opacity:0;transform:translateY(8px)}}
+.bot{display:flex;flex-direction:column;gap:10px;overflow-wrap:anywhere}.bot ul{padding-left:20px}.bot li+li{margin-top:4px}.cards{display:flex;flex-direction:column;gap:10px;animation:msg .34s ease-out .08s backwards}
+.next{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.next button{min-height:44px;padding:0 14px;border:1px solid #a88998;border-radius:22px;background:none;color:#411c30;font-size:14px;font-weight:500}.next button:hover{background:#fff;border-color:#411c30}
+.starters{display:flex;flex-direction:column;gap:10px}.starters h3{max-width:100%;font-size:16px;font-weight:500;margin-bottom:4px}.starters button{display:flex;align-items:center;justify-content:space-between;gap:12px}.starters button:after{content:"";width:8px;height:8px;border:solid #8b6c7b;border-width:2px 2px 0 0;transform:rotate(45deg);flex:none}
+.starters button,.outline{min-height:52px;padding:10px 16px;border:1px solid #e3d5dc;border-radius:16px;background:#fff;text-align:left;font-weight:500;color:#24101a}.starters button:hover,.outline:hover,.res:hover{background:#fdfafb;border-color:#411c30}.outline{display:flex;align-items:center;justify-content:center}
+.card{background:#fff;border:1px solid transparent;border-radius:20px;box-shadow:0 1px 3px rgba(65,28,48,.12);padding:16px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:20px}.card h3{font-size:16px;line-height:24px}
+.card.light{border-color:transparent;box-shadow:0 0 0 2px #f6b900,0 6px 18px rgba(65,28,48,.14)}.card.book{background:#411c30;color:#fff;box-shadow:0 6px 18px rgba(65,28,48,.24)}.book h3{font-size:18px}.book .sub{color:#eadfe5}.panel .book :focus-visible{outline-color:#fff}.row{display:flex;justify-content:space-between;gap:12px}.row b{font:600 20px/24px Poppins,Inter,sans-serif;white-space:nowrap;text-align:right}.row b:after{content:"AUD";display:block;font:500 11px/16px Inter,system-ui,sans-serif;color:#6b5560}.go{float:right;font-family:Inter,sans-serif}
 .res{gap:4px}.res strong{font:600 16px/24px Poppins,Inter,sans-serif;color:#411c30}.sub{margin-top:-6px;color:#6b5560}.small{margin-top:8px;font-size:13px;color:#6b5560}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#f1eaee;border-radius:12px;padding:4px}.seg button{padding:0 2px;white-space:nowrap;min-height:44px;border:0;border-radius:9px;background:none;font-size:13px;font-weight:500}.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(36,16,26,.2)}
-.gold{min-height:50px;border:0;border-radius:12px;background:#f6b900;color:#24101a;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;text-align:center}.gold:hover{background:#ffc91f}
-.dots{display:flex;gap:5px;padding:8px 0}.dots i{width:8px;height:8px;border-radius:50%;background:#8b6c7b;animation:b 1s infinite alternate}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}@keyframes b{to{opacity:.25}}
-.dock{flex:none;background:#fff;border-top:1px solid #e3d5dc;padding-bottom:env(safe-area-inset-bottom)}.cta{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;padding:12px 16px 0}.cta a{white-space:nowrap;min-height:44px;font-size:14px;font-weight:600;padding:0 8px}.cta .outline{border-color:#411c30;color:#411c30}
-form{display:flex;gap:8px;padding:10px 16px 6px;background:#fff}textarea{flex:1;min-width:0;height:50px;max-height:112px;resize:none;border:1px solid #8b6c7b;border-radius:12px;padding:13px 14px;font-size:16px;line-height:22px;background:#fff}textarea:focus-visible{outline:2px solid #411c30;outline-offset:-1px}textarea::placeholder{color:#6b5560;opacity:1}
-.send{width:50px;height:50px;flex:none;padding:0}.foot{background:#fff;font-size:12px;line-height:17px;color:#6b5560;text-align:center;padding:0 16px 6px}.foot a{display:inline-block;padding:4px;text-decoration:underline}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#f1eaee;border-radius:12px;padding:4px}.seg button{padding:0 2px;white-space:nowrap;min-height:44px;border:0;border-radius:9px;background:none;font-size:13px;font-weight:500}.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(36,16,26,.2);font-weight:600}
+.gold{min-height:50px;border:0;border-radius:25px;background:#f6b900;color:#24101a;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;text-align:center}.gold:hover{background:#ffc91f}
+.dots{display:flex;flex-direction:row;gap:5px;padding:8px 0}.says.dots{padding:16px}.dots i{width:8px;height:8px;border-radius:50%;background:#8b6c7b;animation:b 1s infinite alternate}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}@keyframes b{to{opacity:.25}}
+.dock{flex:none;background:#fff;box-shadow:0 -4px 16px rgba(65,28,48,.07);padding-bottom:env(safe-area-inset-bottom)}.cta{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;padding:12px 16px 0}.cta a{white-space:nowrap;min-height:44px;font-size:14px;font-weight:600;padding:0 8px}.cta .outline{min-height:44px;border-radius:25px;border-color:#a88998;color:#411c30}.cta.quiet .gold{background:#fff;color:#411c30;border:2px solid #f6b900}
+form{position:relative;padding:10px 16px 4px;background:#fff}textarea{display:block;width:100%;height:50px;max-height:112px;resize:none;border:1px solid #8b6c7b;border-radius:25px;padding:13px 56px 13px 18px;font-size:16px;line-height:22px;background:#fff}textarea:focus-visible{outline:2px solid #411c30;outline-offset:-1px}textarea::placeholder{color:#6b5560;opacity:1}
+.send{position:absolute;right:19px;bottom:7px;width:44px;height:44px;padding:0;border:4px solid #fff;border-radius:50%;background:#411c30;color:#fff;display:grid;place-items:center}.send:hover{background:#5d2a45}.send:disabled{background:#a88998}.foot{background:#fff;font-size:12px;line-height:17px;color:#6b5560;text-align:center;padding:0 16px 6px}.foot a{display:inline-block;padding:4px;text-decoration:underline}
 @media(max-width:520px){.root.on{inset:0}.panel{width:100%;height:100dvh;border-radius:0}.launch>button,.launch .remy{width:66px;height:79px}.say{margin-bottom:32px}.say.full{width:214px}.say.mini .open{padding:0 13px}.more{display:none}}
 @media(max-width:360px){.bar{gap:6px;padding-left:8px}.bar .remy{width:38px;height:31px}.again{padding:0 2px}.hero{min-height:0;padding:18px 124px 16px 18px}.hero h2{font-size:24px;line-height:30px}.hero p{font-size:14px;line-height:20px}.hero .remy{right:10px;width:108px;height:130px}.seg button{font-size:12px}}
 @media(max-height:500px){.root.on{inset:0}.panel{width:100%;height:100dvh;border-radius:0}.hero{min-height:0;padding:12px 130px 12px 24px}.hero .remy{width:66px;height:79px;right:58px;bottom:-4px}.hero h2{font-size:22px;line-height:28px}.hero p{margin-top:2px;font-size:14px;line-height:20px}.log{padding:10px 16px}
-.starters{display:grid;grid-template-columns:1fr 1fr}.starters h3{grid-column:1/-1;margin:0}.dock{display:grid;grid-template-columns:minmax(270px,2fr) 3fr;align-items:center}.cta{padding:6px 0 0 16px}.cta a{min-height:44px}form{padding:6px 16px 0 8px}.dock textarea{height:44px;padding:10px 14px}.send{height:44px}.foot{grid-column:1/-1;padding-bottom:0}}
+.starters{display:grid;grid-template-columns:1fr 1fr}.starters h3{grid-column:1/-1;margin:0}.dock{display:grid;grid-template-columns:minmax(270px,2fr) 3fr;align-items:center}.cta{padding:6px 0 0 16px}.cta a{min-height:44px}form{padding:6px 16px 1px 8px}.dock textarea{height:44px;padding:10px 54px 10px 16px}form .send{right:17px;bottom:1px;height:42px;width:42px}.foot{grid-column:1/-1;padding-bottom:0}}
 .tag{display:inline-block;margin-left:3px;padding:0 8px;border-radius:9px;background:#f6b900;color:#24101a;font:600 11px/18px Inter,system-ui,sans-serif;vertical-align:2px}
 __REMY_CSS__
-@media(prefers-reduced-motion:reduce){.dots i{animation:none}}`;
+@media(prefers-reduced-motion:reduce){.dots i,.says,.me,.cards,.say{animation:none}}`;
   const X = () => { const d = el("span"); d.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14"/></svg>'; return d.firstChild; };
   const UP = () => { const d = el("span"); d.innerHTML = '<svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15V3M4 8l5-5 5 5"/></svg>'; return d.firstChild; };
 
@@ -179,11 +180,11 @@ __REMY_CSS__
   const hero = el("header", { className: "hero" }, closeButton(), el("h2", {}, "Hi, I'm ", el("em", {}, "Remy")),
     el("p", {}, "DreamShift's AI guide. I can find what's blocking your interviews and explain our packages."), big.svg);
   const bar = el("header", { className: "bar" }, face.svg, el("div", {}, el("div", { className: "name" }, "Remy"), el("div", { className: "ai" }, "AI guide at DreamShift")),
-    el("button", { type: "button", className: "again", onclick: () => restart() }, "New chat"), closeButton());
+    el("button", { type: "button", className: "again", onclick: () => restart() }, el("span", {}, "New chat")), closeButton());
   const cta = el("div", { className: "cta" }, link("Book a free call", FORM, "gold", "form_opened"), link("WhatsApp us", WHATSAPP, "outline", "person_opened"));
   const logNode = el("div", { className: "log", role: "log", "aria-live": "polite", tabIndex: 0, "aria-label": "Chat with Remy" });
   const input = el("textarea", { rows: 1, maxLength: 600, placeholder: "Ask me anything", "aria-label": "Message Remy" });
-  const sendButton = el("button", { type: "submit", className: "gold send", "aria-label": "Send" }, UP());
+  const sendButton = el("button", { type: "submit", className: "send", "aria-label": "Send" }, UP());
   const form = el("form", {}, input, sendButton);
   const panel = el("section", { className: "panel", role: "dialog", "aria-label": "Chat with Remy, DreamShift's AI guide", hidden: true }, hero, bar, logNode, el("div", { className: "dock" }, cta, form,
     el("p", { className: "foot" }, "AI can make mistakes. Chats are saved. ", link("Privacy", PRIVACY, ""))));
@@ -201,6 +202,8 @@ __REMY_CSS__
 
   const end = () => { logNode.scrollTop = logNode.scrollHeight; };
   const addMine = (t) => logNode.append(el("div", { className: "me" }, t));
+  // One gold button at a time: when the booking card is showing, the button below steps back.
+  const quiet = () => cta.classList.toggle("quiet", !!log.at(-1)?.cards?.some((c) => c.type === "form"));
   const clearNext = () => logNode.querySelectorAll(".next").forEach((n) => n.remove());
   const nextFor = (m) => {
     if (m.failed) return el("div", { className: "next" }, el("button", { type: "button", onclick: () => retry() }, "Try again"));
@@ -212,18 +215,18 @@ __REMY_CSS__
   };
   const addBot = (m, last) => {
     const kids = (m.cards || []).flatMap(card);
-    const node = el("div", { className: "bot" }, rich(m.content), kids.length ? el("div", { className: "cards" }, kids) : null, last ? nextFor(m) : null);
+    const node = el("div", { className: "bot" }, el("div", { className: "says" }, rich(m.content)), kids.length ? el("div", { className: "cards" }, kids) : null, last ? nextFor(m) : null);
     logNode.append(node);
     return node;
   };
-  const starters = () => el("div", { className: "starters" }, el("h3", {}, "What's going on with your job search?"),
+  const starters = () => el("div", { className: "starters" }, el("h3", { className: "says" }, "What's going on with your job search?"),
     STARTERS.map((s) => el("button", { type: "button", onclick: () => send(s) }, s)));
   const draw = () => {
     hero.hidden = log.length > 0; bar.hidden = !log.length;
     logNode.replaceChildren();
     if (!log.length) return logNode.append(starters());
     log.forEach((m, i) => (m.role === "user" ? addMine(m.content) : addBot(m, i === log.length - 1)));
-    end();
+    quiet(); end();
   };
   const save = () => store.set("remy-log", JSON.stringify((log = log.slice(-30))));
   let greeting;
@@ -246,7 +249,7 @@ __REMY_CSS__
     log.push({ role: "user", content: t }); save();
     // Only add what is new: redrawing made screen readers read the whole chat again.
     if (first) draw(); else { clearNext(); addMine(t); }
-    const wait = el("div", { className: "dots", role: "status", "aria-label": "Remy is typing" }, el("i"), el("i"), el("i"));
+    const wait = el("div", { className: "says dots", role: "status", "aria-label": "Remy is typing" }, el("i"), el("i"), el("i"));
     logNode.append(wait); end(); face.mood("think");
     let data;
     try {
@@ -264,7 +267,8 @@ __REMY_CSS__
     const message = { role: "assistant", content: data.reply, cards: data.cards || [], ...(data.failed ? { failed: true } : {}) };
     log.push(message); save();
     const node = addBot(message, true);
-    logNode.scrollTop = Math.max(0, node.offsetTop - logNode.offsetTop - 70);
+    quiet();
+    logNode.scrollTop = Math.max(0, node.previousElementSibling.offsetTop - logNode.offsetTop - 12); // start from their question
     busy = false; sendButton.disabled = false;
     if (!matchMedia("(pointer: coarse)").matches) input.focus();
   }
