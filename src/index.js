@@ -1,3 +1,5 @@
+import { remyRoute } from "./remy/routes.js";
+
 const EMBED_MODEL = "@cf/baai/bge-small-en-v1.5";
 const CHAT_MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
 const BOT_NAME = "DreamShift AI";
@@ -1281,6 +1283,16 @@ function buildDashboardRecommendations(data) {
 
 export default {
   async fetch(request, env, ctx) {
+    // Remy lives beside the original bot; everything below is unchanged.
+    if (new URL(request.url).pathname.startsWith("/remy/")) {
+      try {
+        return await remyRoute(request, env, ctx);
+      } catch (e) {
+        console.error("REMY_UNCAUGHT", e);
+        return err("Internal error", 500);
+      }
+    }
+
     if (request.method === "OPTIONS") {
       return new Response(null, { headers: jsonHeaders });
     }

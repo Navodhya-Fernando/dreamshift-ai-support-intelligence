@@ -14,3 +14,39 @@ binding = "dreamshift_ai_db"
 database_name = "dreamshift-ai-db"
 database_id = "a95f35ee-b9a0-4c55-9c27-0d1429a4b60e"
 migrations_dir = "migrations"
+
+# Stops one visitor from running up the AI bill: 20 requests a minute each.
+[[ratelimits]]
+name = "REMY_LIMIT"
+namespace_id = "4100"
+simple = { limit = 20, period = 60 }
+
+# ---------------------------------------------------------------------------
+# Remy preview: a separate Worker, so testing never touches the live bot.
+#   npx wrangler deploy --env preview
+# It uses the same database, but its chats are marked "preview" and kept out of reports.
+# ---------------------------------------------------------------------------
+[env.preview]
+name = "dreamshift-remy-preview"
+assets = { directory = "./public-remy" }
+
+[env.preview.vars]
+REMY_ENV = "preview"
+
+[env.preview.ai]
+binding = "AI"
+
+[[env.preview.vectorize]]
+binding = "VEC"
+index_name = "dreamshift-kb"
+
+[[env.preview.d1_databases]]
+binding = "dreamshift_ai_db"
+database_name = "dreamshift-ai-db"
+database_id = "a95f35ee-b9a0-4c55-9c27-0d1429a4b60e"
+migrations_dir = "migrations"
+
+[[env.preview.ratelimits]]
+name = "REMY_LIMIT"
+namespace_id = "4101"
+simple = { limit = 20, period = 60 }
