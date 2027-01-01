@@ -32,6 +32,7 @@ assets = { directory = "./public-remy" }
 
 [env.preview.vars]
 REMY_ENV = "preview"
+REMY_ORIGINS = "https://qa.dreamshift.net" # the QA website may use this preview
 
 [env.preview.ai]
 binding = "AI"

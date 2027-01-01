@@ -119,6 +119,9 @@ test("only the website can use the chat, and bad input is refused", async () => 
   assert.equal((await chat(testEnv(), "hi")).headers.get("access-control-allow-origin"), SITE);
   assert.equal((await call(testEnv(), "/remy/chat", {}, { origin: "https://evil.test" })).status, 403);
   assert.equal((await call(testEnv(), "/remy/chat", {}, { origin: null })).status, 403);
+  const qa = { origin: "https://qa.dreamshift.net" }, ask = { session: SESSION, messages: [{ role: "user", content: "hi" }] };
+  assert.equal((await call(testEnv(), "/remy/chat", ask, qa)).status, 403); // the live bot doesn't serve QA
+  assert.equal((await call(testEnv({ REMY_ORIGINS: qa.origin }), "/remy/chat", ask, qa)).headers.get("access-control-allow-origin"), qa.origin);
   assert.equal((await call(testEnv(), "/remy/chat", { session: "x", messages: [] })).status, 400);
   assert.equal((await chat(testEnv({ REMY_LIMIT: { limit: async () => ({ success: false }) } }), "hi")).status, 429);
 });
