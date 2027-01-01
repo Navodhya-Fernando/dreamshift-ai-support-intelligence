@@ -22,7 +22,7 @@ npx wrangler deploy --env preview
 ```
 Open `<preview address>/remy/demo.html`, then run the 50 test questions:
 ```bash
-npm run eval:remy -- <preview address>
+npm run eval:remy
 ```
 Read `remy-eval.md` afterwards. Preview chats are marked `preview` and kept out of reports.
 

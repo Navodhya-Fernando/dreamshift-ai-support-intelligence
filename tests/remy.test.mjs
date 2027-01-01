@@ -68,6 +68,14 @@ test("a tool call shows a card and then gets an answer, with memory", async () =
   assert.ok(env.seen[0].body.messages.some((m) => m.content === "data analyst, 485"));
   assert.ok(env.seen[1].body.messages.some((m) => m.role === "tool"));
 });
+test("buttons match what Remy says", async () => {
+  const form = say("", [["offer_free_call", {}]]);
+  const types = async (q, ...replies) => (await chat(testEnv({ replies }), q)).data.cards.map((c) => c.type);
+  assert.deepEqual(await types("Is LinkedIn access safe?", form, say("Yes, we use a VPN.")), []);
+  assert.deepEqual(await types("How can I book a call?", form, say("Start here.")), ["form"]);
+  assert.deepEqual(await types("Do you help nurses?", say("Our team can tell you if we're the right fit.")), ["person"]);
+  assert.deepEqual(await types("Ultimate in installments?", say("Yes. We agree the amounts on the free call.")), ["form"]);
+});
 test("prices button needs no AI", async () => {
   const env = testEnv();
   const r = await chat(env, "Show me prices");

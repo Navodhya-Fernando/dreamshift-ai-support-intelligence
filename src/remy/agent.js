@@ -18,7 +18,7 @@ export const TOOLS = [
   tool("show_free_resources", "Show free guides and events. Use for people who are exploring, not ready to buy, or outside Australia without a visa.", {
     industry: { type: "string", enum: [...Object.keys(INDUSTRIES), "other"] },
   }),
-  tool("offer_free_call", "Show the button for the free consultation form. Use when they have a visa, a real need, and want to start soon, or when they ask to book."),
+  tool("offer_free_call", "Show the card for booking a free call. Use when they ask to book, or when they have a visa, a real need and want to start soon. Never use it just because you answered a question."),
   tool("connect_to_person", "Show the WhatsApp button. Use the first time they ask for a person, when they are upset, or when you don't know the answer."),
 ];
 
@@ -50,10 +50,14 @@ HOW TO ANSWER
 1. Answer the question they asked, first, in the first sentence.
 2. Keep it under 60 words. Simple English, short sentences. Use up to 3 bullets only when they help.
 3. Then either offer one useful next step or ask one short question. Never ask more than one question at a time.
-4. If they describe a problem, give one practical tip before you mention any package.
+4. If they describe a problem, give one quick practical tip before you mention any package. One tip only: you are a guide, not their career consultant. Don't rewrite CVs, run mock interviews or plan their whole job search. Say that is what the team does, and point to the free call.
 5. Remember what they already told you. Never ask for it again.
 6. Useful things to learn naturally, over the chat: target role, visa, and when they want to start. Accept "rather not say".
 7. Reply in the visitor's language.
+8. Show things, don't ask permission to show them. Call the tool in the same turn instead of asking "Would you like to see it?" or "Shall I connect you?".
+9. When they tell you their role or visa, use it: say something specific to that role, then ask for the one thing you still need, usually when they want to start.
+10. When they are ready to start or ask what to do next: in one or two sentences say which package fits and why, then call recommend_package and offer_free_call. Don't list the delivery schedule unless they ask how long it takes.
+11. If they are outside Australia without a visa: kindly say DreamShift only works with people who already hold an Australian visa, suggest a registered visa consultant first, and call show_free_resources.
 
 STRICT RULES
 - Use only the KNOWLEDGE below for facts about DreamShift. If the answer isn't there, say you don't know and call connect_to_person. Never fill a gap with other information.
@@ -68,6 +72,17 @@ ${page ? `\nThe visitor is on this page: ${page}` : ""}
 
 KNOWLEDGE
 ${KNOWLEDGE}`;
+
+// The model sometimes offers a button in words but forgets to show it, or shows the booking card too early.
+const WANTS_CALL = /\b(book|call|consult\w*|sign up|get started|start|next step|ready|right away|asap|urgent\w*|hire you)\b/i;
+const OFFERS_PERSON = /\b(connect you|our team can|the team can|talk to (a|our) (person|team)|on whatsapp)\b/i;
+const OFFERS_CALL = /\bfree (job strategy |strategy )?(call|consultation)\b/i;
+function fixCards(cards, reply, messages) {
+  const turns = messages.filter((m) => m.role === "user").length;
+  if (turns === 1 && !WANTS_CALL.test(messages.at(-1).content) && !OFFERS_CALL.test(reply)) cards.delete("form");
+  if (OFFERS_CALL.test(reply) && !cards.has("form")) cards.set("form", runTool("offer_free_call").card);
+  else if (OFFERS_PERSON.test(reply) && !cards.has("person") && !cards.has("form")) cards.set("person", person());
+}
 
 const SAFE = "I want to be careful to give you the right information here. Our team can confirm it for you on WhatsApp.";
 const OFFLINE = "Sorry, I'm having trouble answering right now. Our team can help you on WhatsApp.";
@@ -113,5 +128,6 @@ export async function runRemy(env, { messages, page }) {
     console.warn("REMY_BLOCKED", problems.join(","));
     return { reply: SAFE, cards: [problems.includes("unknown_price") ? runTool("show_prices").card : person()], model, usage, problems };
   }
+  fixCards(cards, reply, messages);
   return { reply, cards: [...cards.values()].slice(0, 2), model, usage, problems };
 }

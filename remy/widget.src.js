@@ -6,6 +6,7 @@
   const API = (script?.dataset.api ?? "").replace(/\/+$/, "");
   const WAVE = "__WAVE__", HEAD = "__HEAD__";
   const WHATSAPP = "https://wa.me/61489981622", PRIVACY = "https://dreamshift.net/terms-and-policies/";
+  const FORM = "https://dreamshift.net/free-consultation/";
   const STARTERS = ["I apply but get no interviews", "I don't have local experience", "I don't have time to apply", "Show me prices"];
   const NUDGE_AFTER = 30_000;
 
@@ -73,7 +74,7 @@
     prices: (c) => [...c.packages.map(packageCard), el("button", { type: "button", className: "gold", onclick: () => send("Help me choose a package") }, "Help me choose")],
     package: (c) => [packageCard(c.package)],
     resources: (c) => c.items.map((i) => link([el("strong", {}, i.title), el("span", {}, i.text)], i.url, "card res", "resource_opened")),
-    form: (c) => [el("section", { className: "card light" }, el("h3", {}, "Get your free job strategy call"),
+    form: (c) => [el("section", { className: "card light" }, el("h3", {}, "Book your free call"),
       el("ol", {}, el("li", {}, "Answer a few quick questions"), el("li", {}, "Watch two short videos"), el("li", {}, "Pick a time if we're a good fit")),
       link("Start the form", c.url, "gold", "form_opened"))],
     person: (c) => [link("Talk to our team on WhatsApp", c.url, "outline", "person_opened")],
@@ -82,32 +83,33 @@
 
   const CSS = `
 :host{all:initial}*{box-sizing:border-box;margin:0}
-.root{position:fixed;right:20px;bottom:16px;z-index:2147483000;font:400 15px/1.55 Inter,system-ui,sans-serif;color:#fff}
+.root{position:fixed;right:20px;bottom:16px;z-index:2147483000;font:400 15px/1.55 Inter,system-ui,sans-serif;color:#24101a}
 button,input,textarea{font:inherit;color:inherit}button,a{cursor:pointer;-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}
 h2,h3,.name{font-family:Poppins,Inter,system-ui,sans-serif;font-weight:600}
-:focus-visible{outline:3px solid #f6b900;outline-offset:2px}.light :focus-visible,.gold:focus-visible{outline-color:#411c30}
+:focus-visible{outline:3px solid #f6b900;outline-offset:2px}.panel :focus-visible{outline-color:#411c30}.hero :focus-visible,.bar :focus-visible{outline-color:#f6b900}
 .launch{display:flex;align-items:flex-end;gap:8px}.launch>button{border:0;background:none;padding:0;width:84px;height:101px}.launch img{width:100%;height:100%;display:block}
 .nudge{position:relative;background:#fff;color:#24101a;border-radius:16px 16px 4px 16px;box-shadow:0 8px 28px rgba(36,16,26,.28);width:236px;margin-bottom:34px}
 .nudge .open{border:0;background:none;text-align:left;padding:13px 40px 13px 16px;width:100%}.nudge .x{position:absolute;right:0;top:0;width:40px;height:40px;border:0;background:none;color:#6b5560}
-.panel{width:400px;height:min(720px,calc(100dvh - 32px));background:#160b11;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 64px rgba(20,8,14,.5)}
+.panel{width:400px;height:min(720px,calc(100dvh - 32px));background:#faf6f8;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 24px 64px rgba(0,0,0,.55)}
 [hidden]{display:none!important}
-.hero{background:#411c30;position:relative;min-height:196px;padding:24px 170px 20px 24px;flex:none}.hero img{position:absolute;right:16px;bottom:-4px;width:146px;height:175px}
+.hero{color:#fff;background:#411c30;position:relative;min-height:196px;padding:24px 170px 20px 24px;flex:none}.hero img{position:absolute;right:16px;bottom:-4px;width:146px;height:175px}
 .hero h2{font-size:28px;line-height:34px}.hero em{font-style:normal;color:#f6b900}.hero p{margin-top:8px;color:#eadfe5}
-.bar{background:#411c30;display:flex;align-items:center;gap:10px;padding:8px 4px 8px 14px;flex:none}.bar img{width:46px;height:38px}.bar .name{line-height:20px;font-size:16px}.bar .ai{font-size:12px;line-height:16px;color:#eadfe5}
-.bar a{margin-left:auto;font-size:13px;font-weight:500;text-decoration:underline;padding:12px 6px}.close{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;flex:none}.hero .close{position:absolute;right:6px;top:6px;z-index:1}
-.log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:18px 16px;display:flex;flex-direction:column;gap:12px}
-.me{align-self:flex-end;max-width:85%;background:#f6b900;color:#24101a;border-radius:16px 16px 4px 16px;padding:9px 14px;overflow-wrap:anywhere;white-space:pre-wrap}
+.bar{color:#fff;background:#411c30;display:flex;align-items:center;gap:10px;padding:8px 4px 8px 14px;flex:none}.bar img{width:46px;height:38px}.bar .name{line-height:20px;font-size:16px}.bar .ai{font-size:12px;line-height:16px;color:#eadfe5}
+.close{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;flex:none;margin-left:auto}.hero .close{position:absolute;right:6px;top:6px;z-index:1}
+.log{scrollbar-width:thin;scrollbar-color:#c9b3be transparent;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 16px;display:flex;flex-direction:column;gap:12px}
+.me{align-self:flex-end;max-width:85%;background:#411c30;color:#fff;border-radius:16px 16px 4px 16px;padding:9px 14px;overflow-wrap:anywhere;white-space:pre-wrap}
 .bot{display:flex;flex-direction:column;gap:8px;max-width:94%;overflow-wrap:anywhere}.bot ul{padding-left:20px}.bot li+li{margin-top:4px}.cards{display:flex;flex-direction:column;gap:10px}
 .starters{display:flex;flex-direction:column;gap:10px}.starters h3{font-size:17px;font-weight:500;margin-bottom:4px}
-.starters button,.outline{min-height:52px;padding:10px 16px;border:1px solid #8b6c7b;border-radius:12px;background:#24101a;text-align:left;font-weight:500;color:#fff}.starters button:hover,.outline:hover,.res:hover{background:#341826}.outline{display:flex;align-items:center;justify-content:center}
-.card{background:#24101a;border:1px solid #6b4a5b;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:20px}.card h3{font-size:16px;line-height:24px}
-.card.light{background:#fff;color:#24101a;border-color:#fff}.row{display:flex;justify-content:space-between;gap:12px}.row b{font:600 17px/24px Poppins,Inter,sans-serif;white-space:nowrap}.card ol{padding-left:20px;line-height:25px}
-.res{gap:4px}.res strong{font:600 16px/24px Poppins,Inter,sans-serif;color:#f6b900}.small{margin-top:8px;font-size:13px;color:#6b5560}
+.starters button,.outline{min-height:52px;padding:10px 16px;border:1px solid #c9b3be;border-radius:12px;background:#fff;text-align:left;font-weight:500;color:#24101a}.starters button:hover,.outline:hover,.res:hover{background:#f4eaef;border-color:#411c30}.outline{display:flex;align-items:center;justify-content:center}
+.card{background:#fff;border:1px solid #e3d5dc;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:20px}.card h3{font-size:16px;line-height:24px}
+.card.light{border-color:#411c30}.row{display:flex;justify-content:space-between;gap:12px}.row b{font:600 17px/24px Poppins,Inter,sans-serif;white-space:nowrap}.card ol{padding-left:20px;line-height:25px}
+.res{gap:4px}.res strong{font:600 16px/24px Poppins,Inter,sans-serif;color:#411c30}.small{margin-top:8px;font-size:13px;color:#6b5560}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#f1eaee;border-radius:12px;padding:4px}.seg button{min-height:44px;border:0;border-radius:9px;background:none;font-size:13px;font-weight:500}.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(36,16,26,.2)}
 .gold{min-height:50px;border:0;border-radius:12px;background:#f6b900;color:#24101a;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;text-align:center}.gold:hover{background:#ffc91f}
-.dots{display:flex;gap:5px;padding:8px 0}.dots i{width:8px;height:8px;border-radius:50%;background:#d3c3cb;animation:b 1s infinite alternate}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}@keyframes b{to{opacity:.25}}
-form{display:flex;gap:8px;padding:10px 16px 6px}textarea{flex:1;min-width:0;height:50px;max-height:112px;resize:none;border:1px solid #8b6c7b;border-radius:12px;padding:13px 14px;font-size:16px;line-height:22px;background:#24101a}textarea::placeholder{color:#c3b1ba;opacity:1}
-.send{width:50px;height:50px;flex:none;padding:0}.foot{font-size:12px;line-height:17px;color:#c3b1ba;text-align:center;padding:2px 16px 12px}.foot a{text-decoration:underline}
+.dots{display:flex;gap:5px;padding:8px 0}.dots i{width:8px;height:8px;border-radius:50%;background:#8b6c7b;animation:b 1s infinite alternate}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}@keyframes b{to{opacity:.25}}
+.cta{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;padding:12px 16px 0;background:#fff;border-top:1px solid #e3d5dc;flex:none}.cta a{min-height:44px;font-size:14px;font-weight:600;padding:0 8px}.cta .outline{border-color:#411c30;color:#411c30}
+form{display:flex;gap:8px;padding:10px 16px 6px;background:#fff}textarea{flex:1;min-width:0;height:50px;max-height:112px;resize:none;border:1px solid #8b6c7b;border-radius:12px;padding:13px 14px;font-size:16px;line-height:22px;background:#fff}textarea::placeholder{color:#6b5560;opacity:1}
+.send{width:50px;height:50px;flex:none;padding:0}.foot{background:#fff;font-size:12px;line-height:17px;color:#6b5560;text-align:center;padding:2px 16px 12px}.foot a{text-decoration:underline}
 @media(max-width:520px){.root.on{inset:0}.panel{width:100%;height:100dvh;border-radius:0}.launch>button{width:66px;height:79px}.nudge{width:200px;margin-bottom:22px}}
 @media(prefers-reduced-motion:reduce){.dots i{animation:none}}`;
   const X = () => { const d = el("span"); d.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14"/></svg>'; return d.firstChild; };
@@ -117,13 +119,13 @@ form{display:flex;gap:8px;padding:10px 16px 6px}textarea{flex:1;min-width:0;heig
   const closeButton = () => el("button", { type: "button", className: "close", "aria-label": "Close chat", onclick: () => close() }, X());
   const hero = el("header", { className: "hero" }, closeButton(), el("h2", {}, "Hi, I'm ", el("em", {}, "Remy")),
     el("p", {}, "DreamShift's AI guide. I can find what's blocking your interviews and explain our packages."), el("img", { src: WAVE, alt: "" }));
-  const bar = el("header", { className: "bar" }, el("img", { src: HEAD, alt: "" }), el("div", {}, el("div", { className: "name" }, "Remy"), el("div", { className: "ai" }, "AI guide at DreamShift")),
-    link("Talk to a person", WHATSAPP, "", "person_opened"), closeButton());
+  const bar = el("header", { className: "bar" }, el("img", { src: HEAD, alt: "" }), el("div", {}, el("div", { className: "name" }, "Remy"), el("div", { className: "ai" }, "AI guide at DreamShift")), closeButton());
+  const cta = el("div", { className: "cta" }, link("Book a free call", FORM, "gold", "form_opened"), link("WhatsApp us", WHATSAPP, "outline", "person_opened"));
   const logNode = el("div", { className: "log", role: "log", "aria-live": "polite", tabIndex: 0, "aria-label": "Chat with Remy" });
   const input = el("textarea", { rows: 1, maxLength: 600, placeholder: "Ask me anything", "aria-label": "Message Remy" });
   const sendButton = el("button", { type: "submit", className: "gold send", "aria-label": "Send" }, UP());
   const form = el("form", {}, input, sendButton);
-  const panel = el("section", { className: "panel", role: "dialog", "aria-label": "Chat with Remy, DreamShift's AI guide", hidden: true }, hero, bar, logNode, form,
+  const panel = el("section", { className: "panel", role: "dialog", "aria-label": "Chat with Remy, DreamShift's AI guide", hidden: true }, hero, bar, logNode, cta, form,
     el("p", { className: "foot" }, "Remy is AI and can make mistakes. Chats are saved to improve our help. ", link("Privacy", PRIVACY, "")));
   const nudge = el("div", { className: "nudge", hidden: true },
     el("button", { type: "button", className: "open", onclick: () => open() }, "No interviews yet? I can help you find out why."),
@@ -141,7 +143,7 @@ form{display:flex;gap:8px;padding:10px 16px 6px}textarea{flex:1;min-width:0;heig
     return node;
   };
   const starters = () => el("div", { className: "starters" }, el("h3", {}, "What's going on with your job search?"),
-    STARTERS.map((s) => el("button", { type: "button", onclick: () => send(s) }, s)), link("Talk to a person on WhatsApp", WHATSAPP, "outline", "person_opened"));
+    STARTERS.map((s) => el("button", { type: "button", onclick: () => send(s) }, s)));
   const draw = () => {
     hero.hidden = log.length > 0; bar.hidden = !log.length;
     logNode.replaceChildren();
