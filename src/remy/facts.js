@@ -18,6 +18,7 @@ export const PACKAGES = [
   {
     id: "advanced",
     name: "Advanced",
+    tag: "Most popular",
     fit: "3–4 CV versions, LinkedIn and support until you land a job",
     price: money(PRICES.advanced),
     plans: [

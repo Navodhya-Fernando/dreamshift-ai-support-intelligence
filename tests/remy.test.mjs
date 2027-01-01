@@ -78,6 +78,21 @@ test("buttons match what Remy says", async () => {
   assert.deepEqual(await types("Do you help nurses?", say("Our team can tell you if we're the right fit.")), ["person"]);
   assert.deepEqual(await types("Ultimate in installments?", say("Yes. We agree the amounts on the free call.")), ["form"]);
 });
+test("a slow model is replaced by the backup", async () => {
+  const env = testEnv({ replies: [say("Backup here.")], REMY_SLOW_MS: "20" });
+  const quick = env.AI.run;
+  env.AI.run = (m, b) => (m.includes("glm") ? new Promise(() => {}) : quick(m, b));
+  assert.equal((await chat(env, "hi")).data.reply, "Backup here.");
+});
+test("Remy doesn't offer what is already on screen, or call Essential the cheapest", async () => {
+  const reply = async (...replies) => (await chat(testEnv({ replies }), "price?")).data;
+  const shown = say("", [["show_prices", {}]]);
+  assert.equal((await reply(shown, say("It starts from $200. Would you like to see the full price card?"))).reply, "It starts from $200.");
+  assert.equal((await reply(say("Two tips. Would you like to see guides?"))).reply, "Two tips. Would you like to see guides?");
+  assert.ok(!/cheapest/.test((await reply(say("The Essential package is the cheapest at $1,300."))).reply));
+  assert.deepEqual(checkReply("Advanced is the cheapest when paid once. Essential is not the cheapest."), []);
+  assert.ok(checkReply("Leave a review and earn a $50 gift card.").includes("paid_review"));
+});
 test("prices button needs no AI", async () => {
   const env = testEnv();
   const r = await chat(env, "Show me prices");

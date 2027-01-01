@@ -20,6 +20,12 @@ export function parse(raw) {
   };
 }
 
+const SLOW_AFTER = 9000; // some replies took 13 to 23 seconds, so switch to the backup model instead of waiting
+const within = (ms, work) => {
+  let timer;
+  return Promise.race([work, new Promise((_, no) => { timer = setTimeout(() => no(new Error("Too slow")), ms); })]).finally(() => clearTimeout(timer));
+};
+
 export async function ask(env, { messages, tools, maxTokens = 500, temperature = 0.3 }) {
   const models = [env.REMY_MODEL || MODEL, env.REMY_FALLBACK_MODEL || FALLBACK];
   let last;
@@ -31,7 +37,7 @@ export async function ask(env, { messages, tools, maxTokens = 500, temperature =
         body.max_completion_tokens = maxTokens;
         body.chat_template_kwargs = { enable_thinking: false };
       } else body.max_tokens = maxTokens;
-      const out = parse(await env.AI.run(model, body));
+      const out = parse(await within(Number(env.REMY_SLOW_MS) || SLOW_AFTER, env.AI.run(model, body)));
       if (out.text || out.calls.length) return { ...out, model };
       last = new Error("Empty reply");
     } catch (e) { last = e; }

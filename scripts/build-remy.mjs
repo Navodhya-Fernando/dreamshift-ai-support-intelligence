@@ -13,8 +13,8 @@ export const render = () => `// Generated from remy/knowledge.md by "npm run bui
 
 export function renderWidget() {
   const root = new URL("../", import.meta.url);
-  const svg = (name) => "data:image/svg+xml," + encodeURIComponent(fs.readFileSync(new URL(`public-remy/remy/${name}.svg`, root), "utf8"));
-  return fs.readFileSync(new URL("remy/widget.src.js", root), "utf8").replace("__WAVE__", () => svg("remy-wave")).replace("__HEAD__", () => svg("remy-head"));
+  const read = (name) => fs.readFileSync(new URL(`remy/${name}`, root), "utf8").trim();
+  return fs.readFileSync(new URL("remy/widget.src.js", root), "utf8").replace('"__REMY_SVG__"', () => JSON.stringify(read("remy.svg"))).replace("__REMY_CSS__", () => read("remy.css"));
 }
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop())) {

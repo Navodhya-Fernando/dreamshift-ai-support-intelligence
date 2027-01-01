@@ -4,7 +4,7 @@
   if (window.Remy) return;
   const script = document.currentScript;
   const API = (script?.dataset.api ?? "").replace(/\/+$/, "");
-  const WAVE = "__WAVE__", HEAD = "__HEAD__";
+  const DRAWING = "__REMY_SVG__";
   const WHATSAPP = "https://wa.me/61489981622", PRIVACY = "https://dreamshift.net/terms-and-policies/";
   const FORM = "https://dreamshift.net/free-consultation/";
   const STARTERS = ["I apply but get no interviews", "I don't have local experience", "I don't have time to apply", "Show me prices"];
@@ -56,7 +56,7 @@
     return out;
   };
 
-  const row = (p) => el("div", { className: "row" }, el("div", {}, el("h3", {}, p.name), el("p", {}, p.fit)), el("b", {}, p.price));
+  const row = (p) => el("div", { className: "row" }, el("div", {}, el("h3", {}, p.name, p.tag ? el("span", { className: "tag" }, p.tag) : null), el("p", {}, p.fit)), el("b", {}, p.price));
   const plans = (p) => {
     if (!p.plans) return null;
     const price = el("b", {}), detail = el("p", { className: "small", "aria-live": "polite" });
@@ -81,20 +81,61 @@
   };
   const card = (c) => (CARDS[c?.type] ? CARDS[c.type](c) : []);
 
+  // Remy himself: moods are classes, his eyes and lean are CSS variables.
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const remys = [];
+  const makeRemy = (head) => {
+    const holder = document.createElement("div");
+    holder.innerHTML = DRAWING; // our own fixed drawing, never visitor text
+    const svg = holder.firstChild;
+    if (head) svg.setAttribute("viewBox", "14 12 172 140");
+    let timer;
+    const r = { svg, mood(m, ms) { clearTimeout(timer); svg.setAttribute("class", `remy remy-${m}`); if (ms) timer = setTimeout(() => r.mood("idle"), ms); } };
+    r.mood("idle"); remys.push(r);
+    return r;
+  };
+  const look = (svg, x, y) => { svg.style.setProperty("--ex", `${x}px`); svg.style.setProperty("--ey", `${y}px`); };
+  let frame = 0, still;
+  const follow = (e) => {
+    if (calm.matches || e.pointerType === "touch") return;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => remys.forEach(({ svg }) => {
+      const b = svg.getBoundingClientRect();
+      if (!b.width) return;
+      const dx = e.clientX - (b.left + b.width / 2), dy = e.clientY - (b.top + b.height * 0.33), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 400);
+      look(svg, (dx / d) * 3.2 * k, (dy / d) * 3 * k);
+    }));
+  };
+  const places = new WeakMap();
+  const scrolled = (e) => {
+    const box = e.target === document ? document.scrollingElement : e.target;
+    if (calm.matches || !box || (box !== logNode && box.clientHeight < innerHeight * 0.6)) return; // ignore small carousels
+    const top = box.scrollTop, step = top - (places.get(box) ?? top);
+    places.set(box, top);
+    if (!step) return;
+    const pull = Math.max(-1, Math.min(1, step / 40));
+    for (const { svg } of remys) {
+      look(svg, 0, pull * 3.4);
+      svg.style.setProperty("--lean", `${pull * -7}deg`); svg.style.setProperty("--squash", 1 - Math.abs(pull) * 0.05);
+    }
+    clearTimeout(still);
+    still = setTimeout(() => remys.forEach(({ svg }) => { look(svg, 0, 0); svg.style.setProperty("--lean", "0deg"); svg.style.setProperty("--squash", 1); }), 160);
+  };
+
   const CSS = `
 :host{all:initial}*{box-sizing:border-box;margin:0}
 .root{position:fixed;right:20px;bottom:16px;z-index:2147483000;font:400 15px/1.55 Inter,system-ui,sans-serif;color:#24101a}
 button,input,textarea{font:inherit;color:inherit}button,a{cursor:pointer;-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}
 h2,h3,.name{font-family:Poppins,Inter,system-ui,sans-serif;font-weight:600}
 :focus-visible{outline:3px solid #f6b900;outline-offset:2px}.panel :focus-visible{outline-color:#411c30}.hero :focus-visible,.bar :focus-visible{outline-color:#f6b900}
-.launch{display:flex;align-items:flex-end;gap:8px}.launch>button{border:0;background:none;padding:0;width:84px;height:101px}.launch img{width:100%;height:100%;display:block}
+.launch{display:flex;align-items:flex-end;gap:8px}.launch>button{border:0;background:none;padding:0;width:84px;height:101px}.launch .remy{width:100%;height:100%;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
 .nudge{position:relative;background:#fff;color:#24101a;border-radius:16px 16px 4px 16px;box-shadow:0 8px 28px rgba(36,16,26,.28);width:236px;margin-bottom:34px}
 .nudge .open{border:0;background:none;text-align:left;padding:13px 40px 13px 16px;width:100%}.nudge .x{position:absolute;right:0;top:0;width:40px;height:40px;border:0;background:none;color:#6b5560}
 .panel{width:400px;height:min(720px,calc(100dvh - 32px));background:#faf6f8;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 24px 64px rgba(0,0,0,.55)}
 [hidden]{display:none!important}
-.hero{color:#fff;background:#411c30;position:relative;min-height:196px;padding:24px 170px 20px 24px;flex:none}.hero img{position:absolute;right:16px;bottom:-4px;width:146px;height:175px}
+.hero{color:#fff;background:#411c30;position:relative;min-height:196px;padding:24px 170px 20px 24px;flex:none}.hero .remy{position:absolute;right:16px;bottom:-4px;width:146px;height:175px}
 .hero h2{font-size:28px;line-height:34px}.hero em{font-style:normal;color:#f6b900}.hero p{margin-top:8px;color:#eadfe5}
-.bar{color:#fff;background:#411c30;display:flex;align-items:center;gap:10px;padding:8px 4px 8px 14px;flex:none}.bar img{width:46px;height:38px}.bar .name{line-height:20px;font-size:16px}.bar .ai{font-size:12px;line-height:16px;color:#eadfe5}
+.bar{color:#fff;background:#411c30;display:flex;align-items:center;gap:10px;padding:8px 4px 8px 14px;flex:none}.bar .remy{width:46px;height:38px;overflow:hidden}.bar .name{line-height:20px;font-size:16px}.bar .ai{font-size:12px;line-height:16px;color:#eadfe5}
 .close{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;flex:none;margin-left:auto}.hero .close{position:absolute;right:6px;top:6px;z-index:1}
 .log{scrollbar-width:thin;scrollbar-color:#c9b3be transparent;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 16px;display:flex;flex-direction:column;gap:12px}
 .me{align-self:flex-end;max-width:85%;background:#411c30;color:#fff;border-radius:16px 16px 4px 16px;padding:9px 14px;overflow-wrap:anywhere;white-space:pre-wrap}
@@ -111,15 +152,18 @@ h2,h3,.name{font-family:Poppins,Inter,system-ui,sans-serif;font-weight:600}
 form{display:flex;gap:8px;padding:10px 16px 6px;background:#fff}textarea{flex:1;min-width:0;height:50px;max-height:112px;resize:none;border:1px solid #8b6c7b;border-radius:12px;padding:13px 14px;font-size:16px;line-height:22px;background:#fff}textarea::placeholder{color:#6b5560;opacity:1}
 .send{width:50px;height:50px;flex:none;padding:0}.foot{background:#fff;font-size:12px;line-height:17px;color:#6b5560;text-align:center;padding:2px 16px 12px}.foot a{text-decoration:underline}
 @media(max-width:520px){.root.on{inset:0}.panel{width:100%;height:100dvh;border-radius:0}.launch>button{width:66px;height:79px}.nudge{width:200px;margin-bottom:22px}}
+.tag{display:inline-block;margin-left:8px;padding:0 8px;border-radius:9px;background:#f6b900;color:#24101a;font:600 11px/18px Inter,system-ui,sans-serif;vertical-align:2px}
+__REMY_CSS__
 @media(prefers-reduced-motion:reduce){.dots i{animation:none}}`;
   const X = () => { const d = el("span"); d.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14"/></svg>'; return d.firstChild; };
   const UP = () => { const d = el("span"); d.innerHTML = '<svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15V3M4 8l5-5 5 5"/></svg>'; return d.firstChild; };
 
   let busy = false;
   const closeButton = () => el("button", { type: "button", className: "close", "aria-label": "Close chat", onclick: () => close() }, X());
+  const big = makeRemy(), face = makeRemy(true), buddy = makeRemy();
   const hero = el("header", { className: "hero" }, closeButton(), el("h2", {}, "Hi, I'm ", el("em", {}, "Remy")),
-    el("p", {}, "DreamShift's AI guide. I can find what's blocking your interviews and explain our packages."), el("img", { src: WAVE, alt: "" }));
-  const bar = el("header", { className: "bar" }, el("img", { src: HEAD, alt: "" }), el("div", {}, el("div", { className: "name" }, "Remy"), el("div", { className: "ai" }, "AI guide at DreamShift")), closeButton());
+    el("p", {}, "DreamShift's AI guide. I can find what's blocking your interviews and explain our packages."), big.svg);
+  const bar = el("header", { className: "bar" }, face.svg, el("div", {}, el("div", { className: "name" }, "Remy"), el("div", { className: "ai" }, "AI guide at DreamShift")), closeButton());
   const cta = el("div", { className: "cta" }, link("Book a free call", FORM, "gold", "form_opened"), link("WhatsApp us", WHATSAPP, "outline", "person_opened"));
   const logNode = el("div", { className: "log", role: "log", "aria-live": "polite", tabIndex: 0, "aria-label": "Chat with Remy" });
   const input = el("textarea", { rows: 1, maxLength: 600, placeholder: "Ask me anything", "aria-label": "Message Remy" });
@@ -130,7 +174,7 @@ form{display:flex;gap:8px;padding:10px 16px 6px;background:#fff}textarea{flex:1;
   const nudge = el("div", { className: "nudge", hidden: true },
     el("button", { type: "button", className: "open", onclick: () => open() }, "No interviews yet? I can help you find out why."),
     el("button", { type: "button", className: "x", "aria-label": "Dismiss message", onclick: () => hideNudge() }, X()));
-  const launchButton = el("button", { type: "button", "aria-label": "Chat with Remy, DreamShift's AI guide", onclick: () => open() }, el("img", { src: WAVE, alt: "" }));
+  const launchButton = el("button", { type: "button", "aria-label": "Chat with Remy, DreamShift's AI guide", onclick: () => open() }, buddy.svg);
   const launch = el("div", { className: "launch" }, nudge, launchButton);
   const root = el("div", { className: "root" }, panel, launch);
 
@@ -160,15 +204,19 @@ form{display:flex;gap:8px;padding:10px 16px 6px;background:#fff}textarea{flex:1;
     busy = true; sendButton.disabled = true;
     log.push({ role: "user", content: t }); save(); draw();
     const wait = el("div", { className: "dots", role: "status", "aria-label": "Remy is typing" }, el("i"), el("i"), el("i"));
-    logNode.append(wait); end();
+    logNode.append(wait); end(); face.mood("think");
     let data;
     try {
-      const res = await post("/remy/chat", { messages: log.slice(-16).map(({ role, content }) => ({ role, content })) }, { signal: AbortSignal.timeout(30_000) });
+      const res = await post("/remy/chat", { messages: log.slice(-16).map(({ role, content }) => ({ role, content })) }, { signal: AbortSignal.timeout(45_000) });
       data = await res.json();
       if (!data.reply) throw new Error("No reply");
     } catch {
       data = { reply: "Sorry, I couldn't connect just now. Please try again, or message our team.", cards: [{ type: "person", url: WHATSAPP }] };
     }
+    const types = (data.cards || []).map((c) => c.type);
+    if (/trouble answering|couldn't connect/.test(data.reply)) face.mood("sorry", 4000);
+    else if (types.includes("package") || types.includes("form")) face.mood("happy", 2600);
+    else face.mood("talk", 1800);
     wait.remove();
     log.push({ role: "assistant", content: data.reply, cards: data.cards || [] }); save();
     const node = addBot(data.reply, data.cards);
@@ -177,11 +225,11 @@ form{display:flex;gap:8px;padding:10px 16px 6px;background:#fff}textarea{flex:1;
     if (!matchMedia("(pointer: coarse)").matches) input.focus();
   }
   function open() {
-    hideNudge(); panel.hidden = false; launch.hidden = true; root.classList.add("on"); draw();
+    hideNudge(); panel.hidden = false; launch.hidden = true; root.classList.add("on"); draw(); big.mood("wave", 4800);
     if (!store.get("remy-opened")) { store.set("remy-opened", "1"); track("opened"); }
     (log.length ? input : logNode.querySelector("button") || input).focus({ preventScroll: true });
   }
-  function close() { panel.hidden = true; launch.hidden = false; root.classList.remove("on"); launchButton.focus(); }
+  function close() { panel.hidden = true; launch.hidden = false; root.classList.remove("on"); buddy.mood("happy", 1800); launchButton.focus(); }
 
   form.onsubmit = (e) => { e.preventDefault(); const v = input.value; if (!busy && v.trim()) { input.value = ""; input.style.height = ""; send(v); } };
   input.oninput = () => { input.style.height = "50px"; input.style.height = Math.min(112, input.scrollHeight + 2) + "px"; };
@@ -192,7 +240,11 @@ form{display:flex;gap:8px;padding:10px 16px 6px;background:#fff}textarea{flex:1;
     const host = el("div", { id: "remy-chat" });
     host.attachShadow({ mode: "open" }).append(el("style", {}, CSS), root);
     document.body.append(host);
-    if (!store.get("remy-nudge")) setTimeout(() => { if (panel.hidden && !store.get("remy-nudge")) nudge.hidden = false; }, NUDGE_AFTER);
+    launch.classList.add("in"); buddy.mood("wave", 4800);
+    addEventListener("pointermove", follow, { passive: true });
+    document.addEventListener("scroll", scrolled, { capture: true, passive: true });
+    logNode.addEventListener("scroll", scrolled, { passive: true });
+    if (!store.get("remy-nudge")) setTimeout(() => { if (panel.hidden && !store.get("remy-nudge")) { nudge.hidden = false; buddy.mood("wave", 6400); } }, NUDGE_AFTER);
   };
   document.body ? mount() : document.addEventListener("DOMContentLoaded", mount, { once: true });
   window.Remy = { open, close, send: (t) => { open(); send(t); } };

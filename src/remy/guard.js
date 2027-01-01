@@ -11,6 +11,8 @@ const NEGATED = /\b(not|never|no|isn't|doesn't|don't|can't|cannot|won't|nobody|r
 const RULES = [
   ["job_promise", /\bguarantee[ds]?\s+(?:you\s+|that\s+you(?:'ll|\s+will)\s+get\s+)?(?:a|an|the|your)\s+(?:\w+\s+)?(?:job(?!\s+interview)|visa|PR\b)|\byou(?:'ll| will) (?:definitely |certainly )?(?:get|land) (?:a|the|your) (?:dream )?job\b(?!\s+interview)/i],
   ["full_refund", /\b(full|100%|complete) (refund|money[- ]back)\b|\ball your money back\b/i],
+  ["wrong_cheapest", /\bessential\b[^.!?\n]{0,40}\b(is|as)\b[^.!?\n]{0,25}\b(cheapest|lowest[- ]price|most affordable)\b/i],
+  ["paid_review", /\breviews?\b[^.!?\n]{0,80}\b(gift card|reward|\$\d+)/i],
   ["contact_request", /\b(what(?:'s| is) your|share your|send (?:me|us) your|give (?:me|us) your|type your)\b[^.!?\n]{0,30}\b(e-?mail|phone|number|password|whatsapp)\b/i],
 ];
 

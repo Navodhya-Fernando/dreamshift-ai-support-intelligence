@@ -1,0 +1,58 @@
+/* Remy's movements, the same as in DreamShift One (work.css). */
+.remy { overflow: visible; display: block; flex: none; }
+.remy * { transform-box: fill-box; }
+.remy .r-all { transform-origin: 50% 100%; transform-box: view-box; }
+.remy .r-body, .remy .r-head { transform-origin: 50% 100%; }
+.remy .r-head { transform-origin: 50% 90%; }
+.remy .r-body { animation: r-breathe 3.6s ease-in-out infinite; }
+.remy .r-head { animation: r-bob 3.6s ease-in-out infinite; }
+.remy .r-eyes { transform-origin: 50% 50%; animation: r-blink 4.6s infinite; }
+.remy .r-pupils { transform: translate(var(--ex, 0px), var(--ey, 0px)); transition: transform .12s linear; }
+.remy .r-ear-l { transform-origin: 70% 90%; animation: r-ear 7s ease-in-out infinite; }
+.remy .r-ear-r { transform-origin: 30% 90%; animation: r-ear 7s ease-in-out infinite reverse; }
+.remy .r-arm-r { transform-origin: 0% 100%; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.remy .r-arm-l { transform-origin: 100% 0%; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.remy .r-eyes-happy, .remy .r-mouth, .remy .r-thought { display: none; }
+.remy .r-mouth-smile { display: inline; }
+.remy-wave .r-arm-r { animation: r-wave 1.6s ease-in-out infinite; }
+.remy-wave .r-mouth-smile, .remy-happy .r-mouth-smile, .remy-talk .r-mouth-smile { display: none; }
+.remy-wave .r-mouth-open, .remy-happy .r-mouth-open, .remy-talk .r-mouth-open { display: inline; }
+.remy-talk .r-mouth-open { transform-origin: 50% 0%; animation: r-talk .32s ease-in-out infinite alternate; }
+.remy-happy .r-eyes { display: none; }
+.remy-happy .r-eyes-happy { display: inline; }
+.remy-happy .r-all { animation: r-hop .9s cubic-bezier(.2,.8,.2,1) 2; }
+.remy-happy .r-arm-r { transform: rotate(-12deg); }
+.remy-happy .r-arm-l { transform: rotate(-30deg); }
+.remy-think .r-arm-r { transform: rotate(-78deg) scale(.86); }
+.remy-think .r-pupils { transform: translate(-2.5px, -3px); }
+.remy-think .r-mouth-smile { display: none; }
+.remy-think .r-mouth-o { display: inline; }
+.remy-think .r-brow { transform: translateY(-2px); }
+.remy-think .r-thought { display: inline; }
+.remy-think .r-thought circle { animation: r-pop 1.5s ease-in-out infinite; transform-origin: 50% 50%; }
+.remy-think .r-thought circle:nth-child(2) { animation-delay: .2s; }
+.remy-think .r-thought circle:nth-child(3) { animation-delay: .4s; }
+.remy-think .r-head { animation: r-ponder 2.6s ease-in-out infinite; }
+.remy-sorry .r-head { animation: none; transform: rotate(-7deg); }
+.remy-sorry .r-ear-l { animation: none; transform: rotate(-18deg); }
+.remy-sorry .r-ear-r { animation: none; transform: rotate(18deg); }
+.remy-sorry .r-mouth-smile { display: none; }
+.remy-sorry .r-mouth-sad { display: inline; }
+.remy-sorry .r-brow { transform: rotate(-10deg); }
+.remy-sorry .r-brow-r { transform: rotate(10deg); }
+.remy-sorry .r-arm-r { transform: rotate(100deg) scale(.8); }
+@keyframes r-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 1.03); } }
+@keyframes r-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6px); } }
+@keyframes r-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } }
+@keyframes r-ear { 0%, 86%, 100% { transform: rotate(0); } 90% { transform: rotate(-9deg); } 94% { transform: rotate(4deg); } }
+@keyframes r-wave { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-16deg); } 50% { transform: rotate(4deg); } 75% { transform: rotate(-12deg); } }
+@keyframes r-talk { from { transform: scaleY(.55); } to { transform: scaleY(1); } }
+@keyframes r-hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 25% { transform: translateY(0) scale(1.04, .95); } 55% { transform: translateY(-12px) scale(.98, 1.03); } }
+@keyframes r-pop { 0%, 100% { opacity: .35; transform: scale(.85); } 50% { opacity: 1; transform: scale(1); } }
+@keyframes r-ponder { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(2deg) translateY(-1px); } }
+/* Website only: he leans and looks the way the page scrolls, and hops in when he first appears. */
+.remy{transform-origin:50% 100%;transform:rotate(var(--lean,0deg)) scaleY(var(--squash,1));transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.launch>button:hover .remy{transform:translateY(-4px) rotate(var(--lean,0deg))}
+.launch.in>button{animation:r-in .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes r-in{0%{transform:translateY(110%)}60%{transform:translateY(-10px)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.remy,.launch>button{animation:none!important;transition:none!important;transform:none!important}}
