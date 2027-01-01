@@ -8,7 +8,7 @@
   const WHATSAPP = "https://wa.me/61489981622", PRIVACY = "https://dreamshift.net/terms-and-policies/";
   const FORM = "https://dreamshift.net/free-consultation/";
   const STARTERS = ["I apply but get no interviews", "I don't have local experience", "I don't have time to apply", "Show me prices"];
-  const NUDGE_AFTER = 30_000, NUDGE_FOR = 15_000;
+  const GREET_AFTER = 1_500, GREET_FOR = 10_000;
   // Tappable next questions, so nobody has to type on a phone. Chosen by what Remy just showed.
   const NEXT = {
     package: ["What's included in Advanced?", "Can I pay in parts?", "Is there a guarantee?"],
@@ -134,9 +134,14 @@
 button,input,textarea{font:inherit;color:inherit}button,a{cursor:pointer;-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}
 h2,h3,.name{font-family:Poppins,Inter,system-ui,sans-serif;font-weight:600}
 :focus-visible{outline:3px solid #f6b900;outline-offset:2px}.panel :focus-visible{outline-color:#411c30}.hero :focus-visible,.bar :focus-visible{outline-color:#f6b900}
-.launch{display:flex;align-items:flex-end;gap:8px}.launch>button{position:relative;border:0;background:none;padding:0 0 20px;width:84px;height:121px}.label{position:absolute;left:50%;bottom:0;transform:translateX(-50%);padding:0 11px;border-radius:13px;background:#fff;color:#411c30;font-size:13px;line-height:26px;font-weight:600;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35)}.launch .remy{width:84px;height:101px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
-.nudge{position:relative;background:#fff;color:#24101a;border-radius:16px 16px 4px 16px;box-shadow:0 8px 28px rgba(36,16,26,.28);width:236px;margin-bottom:34px}
-.nudge .open{border:0;background:none;text-align:left;padding:13px 40px 13px 16px;width:100%}.nudge .x{position:absolute;right:0;top:0;width:40px;height:40px;border:0;background:none;color:#6b5560}
+.launch{display:flex;align-items:flex-end}.launch>button{border:0;background:none;padding:0;width:84px;height:101px}.launch .remy{width:84px;height:101px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+/* His speech bubble: dots, then a greeting, then a short "Ask me anything" that stays. The tail points at his mouth. */
+.say{position:relative;flex:none;margin:0 6px 46px 0;background:#fff;color:#24101a;border-radius:18px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35));transform-origin:100% 75%;animation:say .32s cubic-bezier(.2,.9,.3,1.25)}
+.say:after{content:"";position:absolute;right:-8px;bottom:11px;width:16px;height:14px;background:#fff;clip-path:path("M0 0C4 5 9 9 16 11C10 14 4 14 0 13Z")}
+@keyframes say{from{opacity:0;transform:scale(.6)}}
+.say .open{display:block;border:0;background:none;text-align:left;border-radius:18px}.say .x{display:none;position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:#6b5560;place-items:center}
+.say.typing .open{padding:6px 16px}.say.full{width:232px}.say.full .open{width:100%;padding:13px 16px}.say.full .x{display:grid}.say.full b{display:block;padding-right:28px;font-weight:600;color:#411c30}
+.say.mini .open{padding:0 15px;min-height:38px;font-size:14px;font-weight:600;color:#411c30;white-space:nowrap}.say.mini .open:hover{background:#f4eaef}
 .panel{width:400px;height:min(720px,calc(100dvh - 32px));background:#faf6f8;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 24px 64px rgba(0,0,0,.55)}
 [hidden]{display:none!important}
 .hero{color:#fff;background:#411c30;position:relative;min-height:196px;padding:24px 170px 20px 24px;flex:none}.hero .remy{position:absolute;right:16px;bottom:-4px;width:146px;height:175px}
@@ -158,7 +163,7 @@ h2,h3,.name{font-family:Poppins,Inter,system-ui,sans-serif;font-weight:600}
 .dock{flex:none;background:#fff;border-top:1px solid #e3d5dc;padding-bottom:env(safe-area-inset-bottom)}.cta{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;padding:12px 16px 0}.cta a{white-space:nowrap;min-height:44px;font-size:14px;font-weight:600;padding:0 8px}.cta .outline{border-color:#411c30;color:#411c30}
 form{display:flex;gap:8px;padding:10px 16px 6px;background:#fff}textarea{flex:1;min-width:0;height:50px;max-height:112px;resize:none;border:1px solid #8b6c7b;border-radius:12px;padding:13px 14px;font-size:16px;line-height:22px;background:#fff}textarea:focus-visible{outline:2px solid #411c30;outline-offset:-1px}textarea::placeholder{color:#6b5560;opacity:1}
 .send{width:50px;height:50px;flex:none;padding:0}.foot{background:#fff;font-size:12px;line-height:17px;color:#6b5560;text-align:center;padding:0 16px 6px}.foot a{display:inline-block;padding:4px;text-decoration:underline}
-@media(max-width:520px){.root.on{inset:0}.panel{width:100%;height:100dvh;border-radius:0}.launch>button{width:66px;height:99px}.launch .remy{width:66px;height:79px}.nudge{width:200px;margin-bottom:22px}}
+@media(max-width:520px){.root.on{inset:0}.panel{width:100%;height:100dvh;border-radius:0}.launch>button,.launch .remy{width:66px;height:79px}.say{margin-bottom:32px}.say.full{width:214px}.say.mini .open{padding:0 13px}.more{display:none}}
 @media(max-width:360px){.bar{gap:6px;padding-left:8px}.bar .remy{width:38px;height:31px}.again{padding:0 2px}.hero{min-height:0;padding:18px 124px 16px 18px}.hero h2{font-size:24px;line-height:30px}.hero p{font-size:14px;line-height:20px}.hero .remy{right:10px;width:108px;height:130px}.seg button{font-size:12px}}
 @media(max-height:500px){.root.on{inset:0}.panel{width:100%;height:100dvh;border-radius:0}.hero{min-height:0;padding:12px 130px 12px 24px}.hero .remy{width:66px;height:79px;right:58px;bottom:-4px}.hero h2{font-size:22px;line-height:28px}.hero p{margin-top:2px;font-size:14px;line-height:20px}.log{padding:10px 16px}
 .starters{display:grid;grid-template-columns:1fr 1fr}.starters h3{grid-column:1/-1;margin:0}.dock{display:grid;grid-template-columns:minmax(270px,2fr) 3fr;align-items:center}.cta{padding:6px 0 0 16px}.cta a{min-height:44px}form{padding:6px 16px 0 8px}.dock textarea{height:44px;padding:10px 14px}.send{height:44px}.foot{grid-column:1/-1;padding-bottom:0}}
@@ -239,11 +244,16 @@ form{display:flex;gap:8px;padding:10px 16px 6px;background:#fff}textarea{flex:1;
   const form = el("form", {}, input, sendButton);
   const panel = el("section", { className: "panel", role: "dialog", "aria-label": "Chat with Remy, DreamShift's AI guide", hidden: true }, hero, bar, logNode, el("div", { className: "dock" }, cta, form,
     el("p", { className: "foot" }, "AI can make mistakes. Chats are saved. ", link("Privacy", PRIVACY, ""))));
-  const nudge = el("div", { className: "nudge", hidden: true },
-    el("button", { type: "button", className: "open", onclick: () => open() }, "No interviews yet? I can help you find out why."),
-    el("button", { type: "button", className: "x", "aria-label": "Dismiss message", onclick: () => hideNudge() }, X()));
-  const launchButton = el("button", { type: "button", "aria-label": "Ask Remy, DreamShift's AI guide", onclick: () => open() }, buddy.svg, el("span", { className: "label" }, "Ask Remy"));
-  const launch = el("div", { className: "launch" }, nudge, launchButton);
+  const sayOpen = el("button", { type: "button", className: "open", onclick: () => open() });
+  const say = el("div", { className: "say", hidden: true }, sayOpen, el("button", { type: "button", className: "x", "aria-label": "Dismiss message", onclick: () => settle() }, X()));
+  const show = (state, ...text) => {
+    say.className = `say ${state}`; sayOpen.replaceChildren(...text); say.hidden = false;
+    // The small bubble opens the same chat as Remy does, so keyboard and screen reader users meet it once.
+    sayOpen.tabIndex = state === "full" ? 0 : -1; state === "full" ? sayOpen.removeAttribute("aria-hidden") : sayOpen.setAttribute("aria-hidden", "true");
+    say.style.animation = "none"; say.offsetWidth; say.style.animation = "";
+  };
+  const launchButton = el("button", { type: "button", "aria-label": "Ask Remy, DreamShift's AI guide", onclick: () => open() }, buddy.svg);
+  const launch = el("div", { className: "launch" }, say, launchButton);
   const root = el("div", { className: "root" }, panel, launch);
 
   const end = () => { logNode.scrollTop = logNode.scrollHeight; };
@@ -273,7 +283,16 @@ form{display:flex;gap:8px;padding:10px 16px 6px;background:#fff}textarea{flex:1;
     end();
   };
   const save = () => store.set("remy-log", JSON.stringify((log = log.slice(-30))));
-  const hideNudge = () => { nudge.hidden = true; store.set("remy-nudge", "1"); };
+  let greeting;
+  const settle = () => { clearTimeout(greeting); store.set("remy-greeted", "1"); show("mini", "Ask me", el("span", { className: "more" }, "\u00a0anything")); };
+  const greet = () => {
+    if (store.get("remy-greeted")) return settle();
+    const talk = () => { show("full", el("b", {}, "Hi, I'm Remy!"), "Applying but not getting interviews? Ask me why."); buddy.mood("talk", 2400); greeting = setTimeout(settle, GREET_FOR); };
+    greeting = setTimeout(() => {
+      if (calm.matches) return talk();
+      show("typing", el("span", { className: "dots" }, el("i"), el("i"), el("i"))); greeting = setTimeout(talk, 1100);
+    }, GREET_AFTER);
+  };
 
   async function send(value) {
     const t = String(value ?? "").trim().slice(0, 600);
@@ -327,7 +346,7 @@ form{display:flex;gap:8px;padding:10px 16px 6px;background:#fff}textarea{flex:1;
   let drawn = false;
   function open() {
     if (!drawn) { drawn = true; draw(); }
-    hideNudge(); panel.hidden = false; launch.hidden = true; root.classList.add("on"); fit(); end(); if (!log.length) logNode.scrollTop = 0; big.mood("wave", 4800);
+    settle(); panel.hidden = false; launch.hidden = true; root.classList.add("on"); fit(); end(); if (!log.length) logNode.scrollTop = 0; big.mood("wave", 4800);
     if (!store.get("remy-opened")) { store.set("remy-opened", "1"); track("opened"); }
     // On touch screens, don't open the keyboard before they ask for it.
     (log.length && !matchMedia("(pointer: coarse)").matches ? input : logNode).focus({ preventScroll: true });
@@ -347,7 +366,7 @@ form{display:flex;gap:8px;padding:10px 16px 6px;background:#fff}textarea{flex:1;
     addEventListener("pointermove", follow, { passive: true });
     document.addEventListener("scroll", scrolled, { capture: true, passive: true });
     logNode.addEventListener("scroll", scrolled, { passive: true });
-    if (!store.get("remy-nudge")) setTimeout(() => { if (panel.hidden && !store.get("remy-nudge")) { nudge.hidden = false; buddy.mood("wave", 6400); setTimeout(hideNudge, NUDGE_FOR); } }, NUDGE_AFTER);
+    greet();
   };
   document.body ? mount() : document.addEventListener("DOMContentLoaded", mount, { once: true });
   window.Remy = { open, close, send: (t) => { open(); send(t); } };
