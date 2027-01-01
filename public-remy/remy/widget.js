@@ -8,7 +8,13 @@
   const WHATSAPP = "https://wa.me/61489981622", PRIVACY = "https://dreamshift.net/terms-and-policies/";
   const FORM = "https://dreamshift.net/free-consultation/";
   const STARTERS = ["I apply but get no interviews", "I don't have local experience", "I don't have time to apply", "Show me prices"];
-  const NUDGE_AFTER = 30_000;
+  const NUDGE_AFTER = 30_000, NUDGE_FOR = 15_000;
+  // Tappable next questions, so nobody has to type on a phone. Chosen by what Remy just showed.
+  const NEXT = {
+    package: ["What's included in Advanced?", "Can I pay in parts?", "Is there a guarantee?"],
+    form: ["What happens on the call?", "Show me prices"],
+    none: ["Show me prices", "Is there a guarantee?"],
+  };
 
   const memory = {};
   const store = {
@@ -41,7 +47,8 @@
     return n;
   };
   const link = (text, url, cls, event) =>
-    el("a", { className: cls, href: event === "form_opened" ? formLink(url) : url, target: "_blank", rel: "noopener", onclick: () => event && track(event) }, text);
+    el("a", { className: cls, href: event === "form_opened" ? formLink(url) : url, target: "_blank", rel: "noopener",
+      onclick: (e) => { if (!event) return; if (event === "form_opened") e.currentTarget.href = formLink(url); track(event); } }, text);
 
   // Bold and bullets only, built as elements so a reply can never inject HTML.
   const rich = (text) => {
@@ -56,7 +63,7 @@
     return out;
   };
 
-  const row = (p) => el("div", { className: "row" }, el("div", {}, el("h3", {}, p.name, p.tag ? el("span", { className: "tag" }, p.tag) : null), el("p", {}, p.fit)), el("b", {}, p.price));
+  const row = (p) => el("div", { className: "row" }, el("div", {}, el("h3", {}, p.name, p.tag ? " " : null, p.tag ? el("span", { className: "tag" }, p.tag) : null), el("p", {}, p.fit)), el("b", {}, p.price));
   const plans = (p) => {
     if (!p.plans) return null;
     const price = el("b", {}), detail = el("p", { className: "small", "aria-live": "polite" });
@@ -73,9 +80,8 @@
   const CARDS = {
     prices: (c) => [...c.packages.map(packageCard), el("button", { type: "button", className: "gold", onclick: () => send("Help me choose a package") }, "Help me choose")],
     package: (c) => [packageCard(c.package)],
-    resources: (c) => c.items.map((i) => link([el("strong", {}, i.title), el("span", {}, i.text)], i.url, "card res", "resource_opened")),
-    form: (c) => [el("section", { className: "card light" }, el("h3", {}, "Book your free call"), el("p", { className: "sub" }, "The first step takes about 1 minute."),
-      el("ol", {}, el("li", {}, "Answer a few quick questions"), el("li", {}, "Watch two short videos"), el("li", {}, "Pick a time if we're a good fit")),
+    resources: (c) => c.items.map((i) => link([el("strong", {}, i.title, el("span", { className: "go", "aria-hidden": "true" }, "↗")), el("span", {}, i.text)], i.url, "card res", "resource_opened")),
+    form: (c) => [el("section", { className: "card light" }, el("h3", {}, "Book your free call"), el("p", { className: "sub" }, "Answer a few questions, watch two short videos, then pick a time if we're a good fit. The first step takes about 1 minute."),
       link("Start the form", c.url, "gold", "form_opened"))],
     person: (c) => [link("Talk to our team on WhatsApp", c.url, "outline", "person_opened")],
   };
@@ -128,31 +134,35 @@
 button,input,textarea{font:inherit;color:inherit}button,a{cursor:pointer;-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}
 h2,h3,.name{font-family:Poppins,Inter,system-ui,sans-serif;font-weight:600}
 :focus-visible{outline:3px solid #f6b900;outline-offset:2px}.panel :focus-visible{outline-color:#411c30}.hero :focus-visible,.bar :focus-visible{outline-color:#f6b900}
-.launch{display:flex;align-items:flex-end;gap:8px}.launch>button{border:0;background:none;padding:0;width:84px;height:101px}.launch .remy{width:100%;height:100%;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.launch{display:flex;align-items:flex-end;gap:8px}.launch>button{position:relative;border:0;background:none;padding:0 0 20px;width:84px;height:121px}.label{position:absolute;left:50%;bottom:0;transform:translateX(-50%);padding:0 11px;border-radius:13px;background:#fff;color:#411c30;font-size:13px;line-height:26px;font-weight:600;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35)}.launch .remy{width:84px;height:101px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
 .nudge{position:relative;background:#fff;color:#24101a;border-radius:16px 16px 4px 16px;box-shadow:0 8px 28px rgba(36,16,26,.28);width:236px;margin-bottom:34px}
 .nudge .open{border:0;background:none;text-align:left;padding:13px 40px 13px 16px;width:100%}.nudge .x{position:absolute;right:0;top:0;width:40px;height:40px;border:0;background:none;color:#6b5560}
 .panel{width:400px;height:min(720px,calc(100dvh - 32px));background:#faf6f8;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 24px 64px rgba(0,0,0,.55)}
 [hidden]{display:none!important}
 .hero{color:#fff;background:#411c30;position:relative;min-height:196px;padding:24px 170px 20px 24px;flex:none}.hero .remy{position:absolute;right:16px;bottom:-4px;width:146px;height:175px}
 .hero h2{font-size:28px;line-height:34px}.hero em{font-style:normal;color:#f6b900}.hero p{margin-top:8px;color:#eadfe5}
-.bar{color:#fff;background:#411c30;display:flex;align-items:center;gap:10px;padding:8px 4px 8px 14px;flex:none}.bar .remy{width:46px;height:38px;overflow:hidden}.bar .name{line-height:20px;font-size:16px}.bar .ai{font-size:12px;line-height:16px;color:#eadfe5}
-.close{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;flex:none;margin-left:auto}.hero .close{position:absolute;right:6px;top:6px;z-index:1}
-.log{scrollbar-width:thin;scrollbar-color:#c9b3be transparent;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 16px;display:flex;flex-direction:column;gap:12px}
+.bar{color:#fff;background:#411c30;display:flex;align-items:center;gap:10px;padding:8px 4px 8px 14px;flex:none}.bar .remy{width:46px;height:38px;overflow:hidden}.bar .name{line-height:20px;font-size:16px}.bar .ai{white-space:nowrap;font-size:12px;line-height:16px;color:#eadfe5}
+.again{white-space:nowrap;margin-left:auto;min-height:44px;padding:0 8px;border:0;background:none;font-size:13px;font-weight:500;text-decoration:underline}.again+.close{margin-left:0}.close{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;flex:none;margin-left:auto}.hero .close{position:absolute;right:6px;top:6px;z-index:1}
+.log:focus-visible{outline-offset:-3px}.log{scrollbar-width:thin;scrollbar-color:#c9b3be transparent;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 16px;display:flex;flex-direction:column;gap:12px}
 .me{align-self:flex-end;max-width:85%;background:#411c30;color:#fff;border-radius:16px 16px 4px 16px;padding:9px 14px;overflow-wrap:anywhere;white-space:pre-wrap}
-.bot{display:flex;flex-direction:column;gap:8px;max-width:94%;overflow-wrap:anywhere}.bot ul{padding-left:20px}.bot li+li{margin-top:4px}.cards{display:flex;flex-direction:column;gap:10px}
+.bot{display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere}.bot ul{padding-left:20px}.bot li+li{margin-top:4px}.cards{display:flex;flex-direction:column;gap:10px}
+.next{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.next button{min-height:44px;padding:0 14px;border:1px solid #411c30;border-radius:22px;background:#fff;color:#411c30;font-size:14px;font-weight:500}.next button:hover{background:#f4eaef}
 .starters{display:flex;flex-direction:column;gap:10px}.starters h3{font-size:17px;font-weight:500;margin-bottom:4px}
 .starters button,.outline{min-height:52px;padding:10px 16px;border:1px solid #c9b3be;border-radius:12px;background:#fff;text-align:left;font-weight:500;color:#24101a}.starters button:hover,.outline:hover,.res:hover{background:#f4eaef;border-color:#411c30}.outline{display:flex;align-items:center;justify-content:center}
 .card{background:#fff;border:1px solid #e3d5dc;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:20px}.card h3{font-size:16px;line-height:24px}
-.card.light{border-color:#411c30}.row{display:flex;justify-content:space-between;gap:12px}.row b{font:600 17px/24px Poppins,Inter,sans-serif;white-space:nowrap}.card ol{padding-left:20px;line-height:25px}
-.res{gap:4px}.res strong{font:600 16px/24px Poppins,Inter,sans-serif;color:#411c30}.sub{margin-top:-8px;color:#6b5560}.small{margin-top:8px;font-size:13px;color:#6b5560}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#f1eaee;border-radius:12px;padding:4px}.seg button{min-height:44px;border:0;border-radius:9px;background:none;font-size:13px;font-weight:500}.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(36,16,26,.2)}
+.card.light{border-color:#411c30}.row{display:flex;justify-content:space-between;gap:12px}.row b{font:600 17px/24px Poppins,Inter,sans-serif;white-space:nowrap}.go{float:right;font-family:Inter,sans-serif}
+.res{gap:4px}.res strong{font:600 16px/24px Poppins,Inter,sans-serif;color:#411c30}.sub{margin-top:-6px;color:#6b5560}.small{margin-top:8px;font-size:13px;color:#6b5560}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#f1eaee;border-radius:12px;padding:4px}.seg button{padding:0 2px;white-space:nowrap;min-height:44px;border:0;border-radius:9px;background:none;font-size:13px;font-weight:500}.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(36,16,26,.2)}
 .gold{min-height:50px;border:0;border-radius:12px;background:#f6b900;color:#24101a;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;text-align:center}.gold:hover{background:#ffc91f}
 .dots{display:flex;gap:5px;padding:8px 0}.dots i{width:8px;height:8px;border-radius:50%;background:#8b6c7b;animation:b 1s infinite alternate}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}@keyframes b{to{opacity:.25}}
-.cta{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;padding:12px 16px 0;background:#fff;border-top:1px solid #e3d5dc;flex:none}.cta a{min-height:44px;font-size:14px;font-weight:600;padding:0 8px}.cta .outline{border-color:#411c30;color:#411c30}
-form{display:flex;gap:8px;padding:10px 16px 6px;background:#fff}textarea{flex:1;min-width:0;height:50px;max-height:112px;resize:none;border:1px solid #8b6c7b;border-radius:12px;padding:13px 14px;font-size:16px;line-height:22px;background:#fff}textarea::placeholder{color:#6b5560;opacity:1}
-.send{width:50px;height:50px;flex:none;padding:0}.foot{background:#fff;font-size:12px;line-height:17px;color:#6b5560;text-align:center;padding:2px 16px 12px}.foot a{text-decoration:underline}
-@media(max-width:520px){.root.on{inset:0}.panel{width:100%;height:100dvh;border-radius:0}.launch>button{width:66px;height:79px}.nudge{width:200px;margin-bottom:22px}}
-.tag{display:inline-block;margin-left:8px;padding:0 8px;border-radius:9px;background:#f6b900;color:#24101a;font:600 11px/18px Inter,system-ui,sans-serif;vertical-align:2px}
+.dock{flex:none;background:#fff;border-top:1px solid #e3d5dc;padding-bottom:env(safe-area-inset-bottom)}.cta{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;padding:12px 16px 0}.cta a{white-space:nowrap;min-height:44px;font-size:14px;font-weight:600;padding:0 8px}.cta .outline{border-color:#411c30;color:#411c30}
+form{display:flex;gap:8px;padding:10px 16px 6px;background:#fff}textarea{flex:1;min-width:0;height:50px;max-height:112px;resize:none;border:1px solid #8b6c7b;border-radius:12px;padding:13px 14px;font-size:16px;line-height:22px;background:#fff}textarea:focus-visible{outline:2px solid #411c30;outline-offset:-1px}textarea::placeholder{color:#6b5560;opacity:1}
+.send{width:50px;height:50px;flex:none;padding:0}.foot{background:#fff;font-size:12px;line-height:17px;color:#6b5560;text-align:center;padding:0 16px 6px}.foot a{display:inline-block;padding:4px;text-decoration:underline}
+@media(max-width:520px){.root.on{inset:0}.panel{width:100%;height:100dvh;border-radius:0}.launch>button{width:66px;height:99px}.launch .remy{width:66px;height:79px}.nudge{width:200px;margin-bottom:22px}}
+@media(max-width:360px){.bar{gap:6px;padding-left:8px}.bar .remy{width:38px;height:31px}.again{padding:0 2px}.hero{min-height:0;padding:18px 124px 16px 18px}.hero h2{font-size:24px;line-height:30px}.hero p{font-size:14px;line-height:20px}.hero .remy{right:10px;width:108px;height:130px}.seg button{font-size:12px}}
+@media(max-height:500px){.root.on{inset:0}.panel{width:100%;height:100dvh;border-radius:0}.hero{min-height:0;padding:12px 130px 12px 24px}.hero .remy{width:66px;height:79px;right:58px;bottom:-4px}.hero h2{font-size:22px;line-height:28px}.hero p{margin-top:2px;font-size:14px;line-height:20px}.log{padding:10px 16px}
+.starters{display:grid;grid-template-columns:1fr 1fr}.starters h3{grid-column:1/-1;margin:0}.dock{display:grid;grid-template-columns:minmax(270px,2fr) 3fr;align-items:center}.cta{padding:6px 0 0 16px}.cta a{min-height:44px}form{padding:6px 16px 0 8px}.dock textarea{height:44px;padding:10px 14px}.send{height:44px}.foot{grid-column:1/-1;padding-bottom:0}}
+.tag{display:inline-block;margin-left:3px;padding:0 8px;border-radius:9px;background:#f6b900;color:#24101a;font:600 11px/18px Inter,system-ui,sans-serif;vertical-align:2px}
 /* Remy's movements, the same as in DreamShift One (work.css). */
 .remy { overflow: visible; display: block; flex: none; }
 .remy * { transform-box: fill-box; }
@@ -220,26 +230,36 @@ form{display:flex;gap:8px;padding:10px 16px 6px;background:#fff}textarea{flex:1;
   const big = makeRemy(), face = makeRemy(true), buddy = makeRemy();
   const hero = el("header", { className: "hero" }, closeButton(), el("h2", {}, "Hi, I'm ", el("em", {}, "Remy")),
     el("p", {}, "DreamShift's AI guide. I can find what's blocking your interviews and explain our packages."), big.svg);
-  const bar = el("header", { className: "bar" }, face.svg, el("div", {}, el("div", { className: "name" }, "Remy"), el("div", { className: "ai" }, "AI guide at DreamShift")), closeButton());
+  const bar = el("header", { className: "bar" }, face.svg, el("div", {}, el("div", { className: "name" }, "Remy"), el("div", { className: "ai" }, "AI guide at DreamShift")),
+    el("button", { type: "button", className: "again", onclick: () => restart() }, "New chat"), closeButton());
   const cta = el("div", { className: "cta" }, link("Book a free call", FORM, "gold", "form_opened"), link("WhatsApp us", WHATSAPP, "outline", "person_opened"));
   const logNode = el("div", { className: "log", role: "log", "aria-live": "polite", tabIndex: 0, "aria-label": "Chat with Remy" });
   const input = el("textarea", { rows: 1, maxLength: 600, placeholder: "Ask me anything", "aria-label": "Message Remy" });
   const sendButton = el("button", { type: "submit", className: "gold send", "aria-label": "Send" }, UP());
   const form = el("form", {}, input, sendButton);
-  const panel = el("section", { className: "panel", role: "dialog", "aria-label": "Chat with Remy, DreamShift's AI guide", hidden: true }, hero, bar, logNode, cta, form,
-    el("p", { className: "foot" }, "Remy is AI and can make mistakes. Chats are saved to improve our help. ", link("Privacy", PRIVACY, "")));
+  const panel = el("section", { className: "panel", role: "dialog", "aria-label": "Chat with Remy, DreamShift's AI guide", hidden: true }, hero, bar, logNode, el("div", { className: "dock" }, cta, form,
+    el("p", { className: "foot" }, "AI can make mistakes. Chats are saved. ", link("Privacy", PRIVACY, ""))));
   const nudge = el("div", { className: "nudge", hidden: true },
     el("button", { type: "button", className: "open", onclick: () => open() }, "No interviews yet? I can help you find out why."),
     el("button", { type: "button", className: "x", "aria-label": "Dismiss message", onclick: () => hideNudge() }, X()));
-  const launchButton = el("button", { type: "button", "aria-label": "Chat with Remy, DreamShift's AI guide", onclick: () => open() }, buddy.svg);
+  const launchButton = el("button", { type: "button", "aria-label": "Ask Remy, DreamShift's AI guide", onclick: () => open() }, buddy.svg, el("span", { className: "label" }, "Ask Remy"));
   const launch = el("div", { className: "launch" }, nudge, launchButton);
   const root = el("div", { className: "root" }, panel, launch);
 
   const end = () => { logNode.scrollTop = logNode.scrollHeight; };
   const addMine = (t) => logNode.append(el("div", { className: "me" }, t));
-  const addBot = (t, cards = []) => {
-    const kids = cards.flatMap(card);
-    const node = el("div", { className: "bot" }, rich(t), kids.length ? el("div", { className: "cards" }, kids) : null);
+  const clearNext = () => logNode.querySelectorAll(".next").forEach((n) => n.remove());
+  const nextFor = (m) => {
+    if (m.failed) return el("div", { className: "next" }, el("button", { type: "button", onclick: () => retry() }, "Try again"));
+    const types = (m.cards || []).map((c) => c.type);
+    if (types.some((t) => ["prices", "person", "resources"].includes(t))) return null;
+    const asked = new Set(log.filter((x) => x.role === "user").map((x) => x.content));
+    const picks = (types.includes("package") ? NEXT.package : types.includes("form") ? NEXT.form : NEXT.none).filter((q) => !asked.has(q));
+    return picks.length ? el("div", { className: "next", role: "group", "aria-label": "Suggested questions" }, picks.map((q) => el("button", { type: "button", onclick: () => send(q) }, q))) : null;
+  };
+  const addBot = (m, last) => {
+    const kids = (m.cards || []).flatMap(card);
+    const node = el("div", { className: "bot" }, rich(m.content), kids.length ? el("div", { className: "cards" }, kids) : null, last ? nextFor(m) : null);
     logNode.append(node);
     return node;
   };
@@ -249,7 +269,7 @@ form{display:flex;gap:8px;padding:10px 16px 6px;background:#fff}textarea{flex:1;
     hero.hidden = log.length > 0; bar.hidden = !log.length;
     logNode.replaceChildren();
     if (!log.length) return logNode.append(starters());
-    for (const m of log) m.role === "user" ? addMine(m.content) : addBot(m.content, m.cards);
+    log.forEach((m, i) => (m.role === "user" ? addMine(m.content) : addBot(m, i === log.length - 1)));
     end();
   };
   const save = () => store.set("remy-log", JSON.stringify((log = log.slice(-30))));
@@ -259,7 +279,11 @@ form{display:flex;gap:8px;padding:10px 16px 6px;background:#fff}textarea{flex:1;
     const t = String(value ?? "").trim().slice(0, 600);
     if (!t || busy) return;
     busy = true; sendButton.disabled = true;
-    log.push({ role: "user", content: t }); save(); draw();
+    const first = !log.length;
+    log = log.filter((m) => !m.failed);
+    log.push({ role: "user", content: t }); save();
+    // Only add what is new: redrawing made screen readers read the whole chat again.
+    if (first) draw(); else { clearNext(); addMine(t); }
     const wait = el("div", { className: "dots", role: "status", "aria-label": "Remy is typing" }, el("i"), el("i"), el("i"));
     logNode.append(wait); end(); face.mood("think");
     let data;
@@ -268,23 +292,45 @@ form{display:flex;gap:8px;padding:10px 16px 6px;background:#fff}textarea{flex:1;
       data = await res.json();
       if (!data.reply) throw new Error("No reply");
     } catch {
-      data = { reply: "Sorry, I couldn't connect just now. Please try again, or message our team.", cards: [{ type: "person", url: WHATSAPP }] };
+      data = { failed: true, reply: "Sorry, I couldn't connect just now. Please try again, or message our team.", cards: [{ type: "person", url: WHATSAPP }] };
     }
     const types = (data.cards || []).map((c) => c.type);
     if (/trouble answering|couldn't connect/.test(data.reply)) face.mood("sorry", 4000);
     else if (types.includes("package") || types.includes("form")) face.mood("happy", 2600);
     else face.mood("talk", 1800);
     wait.remove();
-    log.push({ role: "assistant", content: data.reply, cards: data.cards || [] }); save();
-    const node = addBot(data.reply, data.cards);
+    const message = { role: "assistant", content: data.reply, cards: data.cards || [], ...(data.failed ? { failed: true } : {}) };
+    log.push(message); save();
+    const node = addBot(message, true);
     logNode.scrollTop = Math.max(0, node.offsetTop - logNode.offsetTop - 70);
     busy = false; sendButton.disabled = false;
     if (!matchMedia("(pointer: coarse)").matches) input.focus();
   }
+  function retry() {
+    const at = log.findLastIndex((m) => m.role === "user");
+    if (busy || at < 0) return;
+    const question = log[at].content;
+    log = log.slice(0, at); draw(); send(question);
+  }
+  function restart() {
+    if (busy) return;
+    log = []; save(); store.set("remy-session", (session = id()));
+    draw(); big.mood("wave", 4800); logNode.focus({ preventScroll: true });
+  }
+  // Keeps the message box above the on-screen keyboard.
+  const full = matchMedia("(max-width:520px),(max-height:500px)"), view = window.visualViewport;
+  const fit = () => {
+    const on = view && !panel.hidden && full.matches && view.scale < 1.01;
+    panel.style.height = on ? `${view.height}px` : ""; panel.style.marginTop = on ? `${view.offsetTop}px` : "";
+  };
+  view?.addEventListener("resize", fit); view?.addEventListener("scroll", fit);
+  let drawn = false;
   function open() {
-    hideNudge(); panel.hidden = false; launch.hidden = true; root.classList.add("on"); draw(); big.mood("wave", 4800);
+    if (!drawn) { drawn = true; draw(); }
+    hideNudge(); panel.hidden = false; launch.hidden = true; root.classList.add("on"); fit(); end(); if (!log.length) logNode.scrollTop = 0; big.mood("wave", 4800);
     if (!store.get("remy-opened")) { store.set("remy-opened", "1"); track("opened"); }
-    (log.length ? input : logNode.querySelector("button") || input).focus({ preventScroll: true });
+    // On touch screens, don't open the keyboard before they ask for it.
+    (log.length && !matchMedia("(pointer: coarse)").matches ? input : logNode).focus({ preventScroll: true });
   }
   function close() { panel.hidden = true; launch.hidden = false; root.classList.remove("on"); buddy.mood("happy", 1800); launchButton.focus(); }
 
@@ -301,7 +347,7 @@ form{display:flex;gap:8px;padding:10px 16px 6px;background:#fff}textarea{flex:1;
     addEventListener("pointermove", follow, { passive: true });
     document.addEventListener("scroll", scrolled, { capture: true, passive: true });
     logNode.addEventListener("scroll", scrolled, { passive: true });
-    if (!store.get("remy-nudge")) setTimeout(() => { if (panel.hidden && !store.get("remy-nudge")) { nudge.hidden = false; buddy.mood("wave", 6400); } }, NUDGE_AFTER);
+    if (!store.get("remy-nudge")) setTimeout(() => { if (panel.hidden && !store.get("remy-nudge")) { nudge.hidden = false; buddy.mood("wave", 6400); setTimeout(hideNudge, NUDGE_FOR); } }, NUDGE_AFTER);
   };
   document.body ? mount() : document.addEventListener("DOMContentLoaded", mount, { once: true });
   window.Remy = { open, close, send: (t) => { open(); send(t); } };

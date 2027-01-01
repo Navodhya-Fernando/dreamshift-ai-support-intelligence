@@ -78,6 +78,7 @@ Affiliates with a group, page, channel or engaged following get A$50 after a ref
 
 # The free consultation
 The visitor answers a short form, watches two short videos and, if they are a good fit, picks a time for a free call themselves. There is no obligation.
+On the call, the team learns about the person's situation and goals, suggests a personalised job search plan and answers questions about packages.
 
 # Practical job search tips Remy can share
 - Same CV for every job: pick the two roles you want most and write one CV for each, using words from those job ads.
