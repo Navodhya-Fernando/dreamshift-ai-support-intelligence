@@ -14,7 +14,8 @@ const RULES = [
   ["contact_request", /\b(what(?:'s| is) your|share your|send (?:me|us) your|give (?:me|us) your|type your)\b[^.!?\n]{0,30}\b(e-?mail|phone|number|password|whatsapp)\b/i],
 ];
 
-export function checkReply(reply, visitorText = "") {
+export function checkReply(raw, visitorText = "") {
+  const reply = String(raw).replace(/[\u2018\u2019]/g, "'"); // the model writes curly apostrophes
   const problems = [];
   const mentioned = new Set(amounts(visitorText));
   if (amounts(reply).some((n) => !ALLOWED_AMOUNTS.has(n) && !mentioned.has(n))) problems.push("unknown_price");

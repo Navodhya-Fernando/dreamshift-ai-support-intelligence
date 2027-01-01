@@ -38,6 +38,8 @@ test("bad replies are caught, honest ones are not", () => {
   for (const [t, p] of Object.entries(bad)) assert.ok(checkReply(t).includes(p), t);
   for (const t of ["We can't guarantee you a job, but we do guarantee an interview.", "It isn't a full refund. You can choose 50%.", "Never share your password in this chat.",
     "We guarantee at least one job interview within 60 days.", "The roles must match your experience and visa.", "Advanced is $1,200 once, or $650 twice."]) assert.deepEqual(checkReply(t), [], t);
+  for (const [t, p] of [["You’ll definitely get a job", "job_promise"], ["What’s your phone number?", "contact_request"]]) assert.ok(checkReply(t).includes(p), t);
+  assert.deepEqual(checkReply("It isn’t a full refund."), []);
   assert.deepEqual(checkReply("An $85k role is realistic.", "I want $85k"), []);
 });
 test("contact details are removed before saving", () => {
